@@ -2,14 +2,14 @@
 
 **An AI agent for supplier agreements and invoice review.** Ask a question in plain English and see the evidence behind the answer.
 
-<a href="demo/supplier-agreement-assistant.mp4">
+<a href="demo/termsdesk-walkthrough.mp4">
   <picture>
     <source media="(max-width: 550px)" srcset="demo/termsdesk-mobile.svg">
-    <img src="demo/termsdesk.svg" width="100%" alt="Can we send unopened stock back? TermsDesk finds the returns clause on page 1 of the supplier agreement. It requires written authorization. Watch the short demo.">
+    <img src="demo/termsdesk.svg" width="100%" alt="Can we send unopened stock back? TermsDesk finds the returns clause on page 1 of the supplier agreement. It requires written authorization. Watch the full walkthrough.">
   </picture>
 </a>
 
-**[Watch the 70-second demo](demo/supplier-agreement-assistant.mp4)** · [Full walkthrough](demo/termsdesk-walkthrough.mp4) · [Try the sample documents](demo/finance-desk.md#try-the-exercise) · [Run locally](#run-locally)
+**[Watch the full walkthrough (6:41)](demo/termsdesk-walkthrough.mp4)** · [Chapters and captions](demo/finance-desk.md) · [Try the sample documents](demo/finance-desk.md#try-the-exercise) · [Run locally](#run-locally)
 
 ## How the agent works
 
@@ -41,9 +41,9 @@ Start with [`build_graph()`](contract_app/finance/graph.py). LangGraph defines t
 | Handle a missing order detail | [Extract facts](contract_app/finance/order_facts.py) → [Apply the rebate rule](contract_app/finance/rebate_rule.py) |
 | Investigate an invoice discrepancy | [Read purchase documents](contract_app/finance/purchase_reader.py) → [Match the records](contract_app/finance/three_way.py) → [Test the decision](tests/test_three_way.py) |
 
-The demos replay saved responses using fictional records. Reviewers approve extracted terms before publication. Invoice tests cover single-page English documents with one product line in DKK. TermsDesk never sends payments.
+The walkthrough uses fictional records and replays saved responses. Reviewers approve extracted terms before publication. Invoice tests cover single-page English documents with one product line in DKK. TermsDesk never sends payments.
 
-[Architecture](deployment/architecture.png) · [Evaluation and limitations](evaluation/RESULTS.md) · [AWS deployment](deployment/README.md) · [Hosted checks](deployment/VERIFIED.md) · [Course requirements](PROJECT-SCOPE.md)
+[Architecture](#architecture) · [Evaluation and limitations](evaluation/RESULTS.md) · [AWS deployment](deployment/README.md) · [Hosted checks](deployment/VERIFIED.md) · [Course requirements](PROJECT-SCOPE.md)
 
 ## Run locally
 
@@ -124,6 +124,16 @@ For fresh, billable Bedrock runs, complete local setup and authenticate the AWS 
 ```
 
 </details>
+
+## Architecture
+
+**When does an amendment change a Finance answer?** The [indexing worker](contract_app/knowledge.py) can store the text and its vectors before anyone approves the change. Finance can use the new term only after a reviewer publishes it and only for dates when it applies.
+
+[![TermsDesk architecture. Django accepts uploads. The worker indexes documents and extracts purchase records. Reviewers publish dated terms. LangGraph routes Finance questions to lookup, search or invoice matching. The first two check answers against citations. The third reconciles records in Python.](demo/architecture.svg)](demo/architecture.svg)
+
+**Follow one amendment through the system.** The [July amendment](samples/CED-A.docx) changes payment terms from 45 days to 30. [Clause search](contract_app/finance/retrieval.py) filters published passages by workspace, supplier and date before ranking them. [Invoice matching](contract_app/finance/three_way.py) uses the invoice date, even if Finance asks weeks later. That’s why the 1 July invoice falls due **before** the 30 June invoice. [Compare the two invoices](demo/finance-desk.md#which-invoice-gets-paid-first).
+
+[Database models](contract_app/models.py) · [Bedrock calls](contract_app/ai/bedrock.py) · [AWS deployment diagram](deployment/architecture.png)
 
 ## Background and license
 

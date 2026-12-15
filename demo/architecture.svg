@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1020" viewBox="0 0 1000 1020" role="img" aria-labelledby="title description">
+  <title id="title">TermsDesk architecture — from documents to Finance answers</title>
+  <desc id="description">Django accepts source files. A worker indexes text and extracts purchase records. A reviewer checks and publishes contract terms. PostgreSQL holds the resulting records, while original files stay on disk. LangGraph uses Bedrock to choose one of three tools. Lookup and clause search share citation and support checks. Invoice matching reconciles the order, invoice and receipt in Python and applies the term in force on the invoice date.</desc>
+  <defs>
+    <style>
+      text {font:20px Arial,Helvetica,sans-serif;fill:#27494e}
+      .label {font-size:16px;font-weight:bold;letter-spacing:2px;fill:#17675e}
+      .name {font-size:24px;font-weight:bold;fill:#10363a}
+      .head {font-size:26px;font-weight:bold;fill:#fff}
+      .onDark {fill:#d7f4ed}
+      .box {fill:#fff;stroke:#adcbc5;stroke-width:1.6}
+      .rule {fill:#fff7e2;stroke:#dbc383;stroke-width:1.6}
+      .arrow {fill:none;stroke:#357365;stroke-width:2.5;stroke-linejoin:round;marker-end:url(#tip)}
+      .icon {fill:none;stroke:#9ee3d2;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}
+    </style>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M1 1L7 4L1 7Z" fill="#357365"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="1018" rx="20" fill="#f3f8f6" stroke="#bfd7d1"/>
+  <text class="label" x="30" y="38">01   /   PREPARE THE EVIDENCE</text>
+  <rect x="30" y="57" width="940" height="88" rx="12" fill="#10383e"/>
+  <g class="icon" transform="translate(57 78)">
+    <path d="M0 0H22L34 12V45H0ZM22 0V12H34M8 23H26M8 32H21"/>
+  </g>
+  <text x="116" y="93" class="head">Django  ·  Document upload</text>
+  <text x="116" y="122" class="onDark">Check access, validate the file and retain the original for citations.</text>
+
+  <path class="arrow" d="M257 145V174"/>
+  <path class="arrow" d="M743 145V174"/>
+  <rect class="box" x="30" y="178" width="454" height="128" rx="12"/>
+  <text x="54" y="216" class="name">Indexing worker</text>
+  <text x="54" y="252">Read pages, label and embed chunks.</text>
+  <text x="54" y="279">Extract purchase fields with Bedrock.</text>
+  <rect class="box" x="516" y="178" width="454" height="128" rx="12"/>
+  <text x="540" y="216" class="name">Agreement review</text>
+  <text x="540" y="252">AI drafts terms with source quotes.</text>
+  <text x="540" y="279">A reviewer checks and publishes them.</text>
+
+  <path class="arrow" d="M257 306V335"/>
+  <path class="arrow" d="M743 306V335"/>
+  <rect x="30" y="339" width="940" height="114" rx="12" fill="#dcf1ea" stroke="#95c8ba" stroke-width="1.6"/>
+  <path d="M630 356V436" stroke="#9bc9bd" stroke-width="2"/>
+  <text x="54" y="374" class="name">PostgreSQL</text>
+  <text x="54" y="405">Term revisions, citations, vectors, purchase records,</text>
+  <text x="54" y="431">conversation history and request traces</text>
+  <text x="658" y="374" class="name">Evidence directory</text>
+  <text x="658" y="405">Original files and</text>
+  <text x="658" y="431">Markdown exports</text>
+
+  <text class="label" x="30" y="496">02   /   ANSWER A QUESTION</text>
+  <path class="arrow" d="M500 453V512"/>
+  <text x="519" y="490">Read records within the user’s workspace</text>
+  <rect x="30" y="516" width="940" height="99" rx="12" fill="#10383e"/>
+  <g class="icon" transform="translate(57 544)">
+    <path d="M6 1H32Q38 1 38 7V25Q38 31 32 31H18L7 41V31H6Q0 31 0 25V7Q0 1 6 1ZM9 13H29M9 21H22"/>
+  </g>
+  <text class="head" x="116" y="556">LangGraph  ·  Ask Finance</text>
+  <text class="onDark" x="116" y="589">Bedrock selects one tool using the question, supplier, date and recent turns.</text>
+
+  <path class="arrow" d="M500 615V635H180V652"/>
+  <path class="arrow" d="M500 615V652"/>
+  <path class="arrow" d="M500 635H820V652"/>
+  <g text-anchor="middle">
+    <rect class="box" x="30" y="656" width="300" height="122" rx="12"/>
+    <text class="name" x="180" y="693">Term lookup</text>
+    <text x="180" y="727">Filter by date and category.</text>
+    <text x="180" y="754">Apply order conditions.</text>
+    <rect class="box" x="350" y="656" width="300" height="122" rx="12"/>
+    <text class="name" x="500" y="693">Clause search</text>
+    <text x="500" y="727">Rank eligible quotes by</text>
+    <text x="500" y="754">similarity. Rerank if enabled.</text>
+    <rect class="box" x="670" y="656" width="300" height="122" rx="12"/>
+    <text class="name" x="820" y="693">Invoice match</text>
+    <text x="820" y="727">Find the invoice, order</text>
+    <text x="820" y="754">and goods receipt.</text>
+
+    <path class="arrow" d="M180 778V807"/>
+    <path class="arrow" d="M500 778V807"/>
+    <path class="arrow" d="M820 778V807"/>
+    <rect class="rule" x="30" y="811" width="620" height="113" rx="12"/>
+    <text class="name" x="340" y="845">Check the contract answer</text>
+    <text x="340" y="877">Draft from selected clauses. Validate citation IDs</text>
+    <text x="340" y="903">and check the claims against the cited words.</text>
+    <rect class="rule" x="670" y="811" width="300" height="113" rx="12"/>
+    <text class="name" x="820" y="845">Reconcile in Python</text>
+    <text x="820" y="877">Check units, price and VAT.</text>
+    <text x="820" y="903">Apply invoice-date terms.</text>
+
+    <path class="arrow" d="M340 924V950"/>
+    <path class="arrow" d="M820 924V950"/>
+    <rect x="30" y="954" width="940" height="48" rx="10" fill="#155c55"/>
+    <text x="500" y="985" style="fill:#fff;font-size:22px;font-weight:bold">Finance receives a cited answer, a follow-up question or a request for review.</text>
+  </g>
+</svg>
