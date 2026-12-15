@@ -1,0 +1,519 @@
+1
+00:00:00,850 --> 00:00:03,559
+Can our warehouse return stock that is
+still sealed?
+
+2
+00:00:04,149 --> 00:00:06,347
+Here are two ways to answer that question.
+
+3
+00:00:06,937 --> 00:00:08,857
+First, the contract register.
+
+4
+00:00:09,447 --> 00:00:11,217
+The buyer is Jensen Retail.
+
+5
+00:00:11,807 --> 00:00:14,047
+The supplier is Carl Lund Textiles.
+
+6
+00:00:14,637 --> 00:00:16,771
+Both are fictional Danish companies.
+
+7
+00:00:17,361 --> 00:00:19,366
+I select the supplier and the date.
+
+8
+00:00:19,956 --> 00:00:22,345
+The register gives me the approved terms.
+
+9
+00:00:22,935 --> 00:00:26,562
+I can read down to returns and find the
+condition myself.
+
+10
+00:00:27,152 --> 00:00:30,011
+If I already know where to look, this
+screen works well.
+
+11
+00:00:32,725 --> 00:00:35,285
+Now I put the same question to the agent.
+
+12
+00:00:35,875 --> 00:00:39,715
+I ask how we can send stock back while the
+packaging is still sealed.
+
+13
+00:00:40,305 --> 00:00:42,886
+I can use the words a warehouse colleague
+would use.
+
+14
+00:00:43,476 --> 00:00:47,572
+The contract calls this a return and
+refers to written authorization.
+
+15
+00:00:48,162 --> 00:00:51,213
+The agent finds that wording and tells me
+what to do.
+
+16
+00:00:51,803 --> 00:00:53,787
+Get written approval before shipping.
+
+17
+00:00:54,377 --> 00:00:57,662
+I open the citation to check the original
+agreement.
+
+18
+00:00:58,252 --> 00:01:02,235
+This saves me the work of reading through
+each term to find the relevant
+
+19
+00:01:02,235 --> 00:01:02,519
+one.
+
+20
+00:01:05,225 --> 00:01:08,660
+Here is the request we just saw, in the
+application log.
+
+21
+00:01:09,250 --> 00:01:11,191
+The model chose the clause search tool.
+
+22
+00:01:11,781 --> 00:01:15,258
+The search retrieved three published
+passages for this supplier.
+
+23
+00:01:15,848 --> 00:01:18,984
+A second model ranked those passages by
+relevance.
+
+24
+00:01:19,574 --> 00:01:23,932
+The agent then composed its answer and
+checked that the cited text supported
+
+25
+00:01:23,932 --> 00:01:24,268
+it.
+
+26
+00:01:24,858 --> 00:01:27,098
+That is the part the model contributes.
+
+27
+00:01:27,688 --> 00:01:31,363
+The application still controls which
+supplier, dates, and published
+
+28
+00:01:31,363 --> 00:01:33,405
+documents the search can see.
+
+29
+00:01:36,142 --> 00:01:38,126
+Where did the searchable terms come from?
+
+30
+00:01:38,716 --> 00:01:42,172
+Here I use the reviewer account to upload
+a rebate schedule.
+
+31
+00:01:42,762 --> 00:01:45,450
+The supplier sent a picture of the printed
+page.
+
+32
+00:01:46,040 --> 00:01:48,109
+Saving the file gives us a copy.
+
+33
+00:01:48,699 --> 00:01:51,664
+Someone still needs to turn the printed
+rates into data.
+
+34
+00:01:52,254 --> 00:01:55,454
+The index entry shows the labels and
+extracted text.
+
+35
+00:01:56,044 --> 00:02:00,501
+If I upload the same file a second time,
+the application detects the
+
+36
+00:02:00,501 --> 00:02:00,844
+duplicate.
+
+37
+00:02:01,434 --> 00:02:05,488
+That check uses the file contents and
+works without asking a model.
+
+38
+00:02:08,225 --> 00:02:10,657
+Look at the table on the original page.
+
+39
+00:02:11,247 --> 00:02:15,498
+To enter it by hand, a reviewer would need
+to read each threshold and copy
+
+40
+00:02:15,498 --> 00:02:17,199
+the rate from the same row.
+
+41
+00:02:17,789 --> 00:02:19,752
+I select Draft contract terms.
+
+42
+00:02:20,342 --> 00:02:22,262
+The draft opens beside the scan.
+
+43
+00:02:22,852 --> 00:02:25,774
+The first paid tier starts at one hundred
+thousand.
+
+44
+00:02:26,364 --> 00:02:28,412
+Its rate is one and a half percent.
+
+45
+00:02:29,002 --> 00:02:32,885
+At five hundred thousand, the rate rises
+to two and a half percent.
+
+46
+00:02:33,475 --> 00:02:38,045
+The reviewer can now compare the fields
+with the page, correct a value, and
+
+47
+00:02:38,045 --> 00:02:40,003
+decide whether to approve the draft.
+
+48
+00:02:42,725 --> 00:02:46,288
+Back in Finance, I ask when Jensen should
+pay this supplier.
+
+49
+00:02:46,878 --> 00:02:49,459
+The date on screen is the thirtieth of
+June.
+
+50
+00:02:50,049 --> 00:02:52,822
+This time the question calls for a precise
+lookup.
+
+51
+00:02:53,412 --> 00:02:54,991
+The model selects the tool.
+
+52
+00:02:55,581 --> 00:02:59,186
+The application finds the approved term in
+force on that date.
+
+53
+00:02:59,776 --> 00:03:03,339
+The answer is forty five calendar days
+from the invoice date.
+
+54
+00:03:03,929 --> 00:03:07,108
+The agent explains the result and opens
+the source.
+
+55
+00:03:07,698 --> 00:03:11,346
+The date rule itself belongs in ordinary
+application code.
+
+56
+00:03:14,058 --> 00:03:16,661
+Now I change the date to the first of
+July.
+
+57
+00:03:17,251 --> 00:03:20,067
+I ask whether the term we discussed is
+still current.
+
+58
+00:03:20,657 --> 00:03:25,222
+That short question makes sense because
+the agent can use the conversation.
+
+59
+00:03:25,812 --> 00:03:28,436
+It still has to look up the evidence for
+the new date.
+
+60
+00:03:29,026 --> 00:03:31,053
+The answer changes to thirty days.
+
+61
+00:03:31,643 --> 00:03:34,118
+This link opens the published Word
+amendment.
+
+62
+00:03:34,708 --> 00:03:37,438
+The earlier answer helps interpret the
+question.
+
+63
+00:03:38,028 --> 00:03:41,143
+The signed wording supplies the answer
+that applies now.
+
+64
+00:03:43,850 --> 00:03:46,261
+Here is a question with a missing detail.
+
+65
+00:03:46,851 --> 00:03:49,347
+The supplier confirmed our order by email.
+
+66
+00:03:49,937 --> 00:03:51,387
+What rebate do we earn?
+
+67
+00:03:51,977 --> 00:03:56,151
+The agreement distinguishes the channel
+used for ordering from the channel
+
+68
+00:03:56,151 --> 00:03:57,289
+used for confirmation.
+
+69
+00:03:57,879 --> 00:04:00,738
+The assistant asks which ordering channel
+we used.
+
+70
+00:04:01,328 --> 00:04:04,016
+I reply with just three letters, EDI.
+
+71
+00:04:04,606 --> 00:04:07,294
+The conversation carries the question
+forward.
+
+72
+00:04:07,884 --> 00:04:11,084
+The published rebate rule supplies the two
+percent rate.
+
+73
+00:04:11,674 --> 00:04:15,173
+Finance gets an answer without filling in
+a second form.
+
+74
+00:04:17,892 --> 00:04:20,836
+The July amendment gives us thirty days to
+pay.
+
+75
+00:04:21,426 --> 00:04:23,708
+If we miss that date, what fee do we owe?
+
+76
+00:04:24,298 --> 00:04:25,472
+We asked twice.
+
+77
+00:04:26,062 --> 00:04:28,174
+Both questions now go to review.
+
+78
+00:04:28,764 --> 00:04:32,006
+A deadline alone gives Finance no amount
+to enter.
+
+79
+00:04:32,596 --> 00:04:35,434
+Watch what changes when we publish a test
+clause.
+
+80
+00:04:36,024 --> 00:04:38,904
+This one charges interest on the unpaid
+balance.
+
+81
+00:04:39,494 --> 00:04:42,736
+The assistant cites it and reports one
+percent per month.
+
+82
+00:04:43,326 --> 00:04:46,846
+In a separate test, the supplier
+explicitly waives the fee.
+
+83
+00:04:47,436 --> 00:04:50,338
+Now Finance can record that no late fee
+applies.
+
+84
+00:04:50,928 --> 00:04:53,146
+The difference is in the contract wording.
+
+85
+00:04:55,850 --> 00:04:57,941
+Now put the July amendment to work.
+
+86
+00:04:58,531 --> 00:05:02,072
+Finance asks how much to pay on the August
+invoice, and when.
+
+87
+00:05:02,662 --> 00:05:04,753
+The agent chooses invoice matching.
+
+88
+00:05:05,343 --> 00:05:08,351
+The document reader has already extracted
+the fields.
+
+89
+00:05:08,941 --> 00:05:12,802
+Python checks the invoice against the
+order and the warehouse receipt.
+
+90
+00:05:13,392 --> 00:05:15,312
+All three agree on twelve units.
+
+91
+00:05:15,902 --> 00:05:20,698
+At a hundred and eighty kroner each, plus
+tax, that comes to two thousand
+
+92
+00:05:20,698 --> 00:05:21,726
+seven hundred kroner.
+
+93
+00:05:22,316 --> 00:05:26,711
+The amendment gives us thirty days, so
+payment is due on September eleventh.
+
+94
+00:05:29,433 --> 00:05:32,527
+In September, the supplier bills us for
+ten units.
+
+95
+00:05:33,117 --> 00:05:35,165
+The purchase order also says ten.
+
+96
+00:05:35,755 --> 00:05:37,035
+Why hold the payment?
+
+97
+00:05:37,625 --> 00:05:39,267
+Open the warehouse receipt.
+
+98
+00:05:39,857 --> 00:05:43,420
+Only nine units arrived, and the warehouse
+accepted nine.
+
+99
+00:05:44,010 --> 00:05:47,423
+The assistant flags the shortage and links
+both documents.
+
+100
+00:05:48,013 --> 00:05:52,152
+Finance can now check the missing item
+with the supplier before paying.
+
+101
+00:05:54,892 --> 00:05:56,556
+How well did the agent do?
+
+102
+00:05:57,146 --> 00:06:01,460
+We checked twenty questions, including the
+answer, the decision and the
+
+103
+00:06:01,460 --> 00:06:02,244
+cited sources.
+
+104
+00:06:02,834 --> 00:06:05,352
+All twenty passed with and without
+reranking.
+
+105
+00:06:05,942 --> 00:06:09,568
+We also checked which passage came first
+in seven searches.
+
+106
+00:06:10,158 --> 00:06:14,062
+In the latest run, vector search put the
+right source first three times.
+
+107
+00:06:14,652 --> 00:06:19,468
+With a second model ranking the results,
+the right passage came first in all
+
+108
+00:06:19,468 --> 00:06:20,156
+seven searches.
+
+109
+00:06:20,746 --> 00:06:24,736
+It helped retrieval, even though the final
+answer score stayed the same.
+
+110
+00:06:25,326 --> 00:06:27,950
+These are small tests on fictional
+documents.
+
+111
+00:06:28,540 --> 00:06:31,996
+The agent reads the documents and locates
+the evidence.
+
+112
+00:06:32,586 --> 00:06:34,292
+The software checks the numbers.
+
+113
+00:06:34,882 --> 00:06:39,341
+A human reviewer approves the terms, and
+Finance makes the payment decision.

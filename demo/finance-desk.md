@@ -1,6 +1,27 @@
 # Using TermsDesk at Jensen Retail A/S
 
-The [recorded agent demonstration](supplier-agreement-assistant.mp4) shows saved Finance answers from a Bedrock run, including a matched invoice and a short delivery. The recording uses the local app and fictional documents.
+**[Full walkthrough (6 min 41 sec)](termsdesk-walkthrough.mp4)** · [English captions](termsdesk-walkthrough.en.srt) · [70-second introduction](supplier-agreement-assistant.mp4) · [Intro captions](supplier-agreement-assistant.en.srt)
+
+## Walkthrough chapters
+
+The full video uses course recordings, saved Bedrock responses displayed in the TermsDesk interface, and close-ups of the original fictional documents. The MP4 includes chapters and an English subtitle track. Download the file to use these in a compatible player.
+
+| Start | What to watch for |
+|---|---|
+| 0:00 | Find the returns condition in the register. |
+| 0:32 | Ask the same question in everyday language and follow the citation. |
+| 1:04 | Trace clause search, reranking and verification in a [saved request](../evaluation/hosted-agent-demo.json). |
+| 1:35 | Upload a scanned schedule and see how the app handles a duplicate. |
+| 2:07 | Compare each proposed rebate tier with the original scan before approval. |
+| 2:42 | Look up the payment term in force on 30 June. |
+| 3:13 | Ask a follow-up on 1 July and check the amendment that changes the deadline. |
+| 3:43 | Distinguish an email confirmation from an order placed through EDI. |
+| 4:17 | Compare missing evidence with a stated fee and a waiver in [separate tests](../evaluation/results-late-fee/penalty.json). |
+| 4:55 | Match August invoice CL-0812 to the order and receipt. The amendment makes DKK 2,700 due on 11 September 2027. |
+| 5:29 | Hold September invoice CL-0903 for review. Ten units were billed and nine accepted. |
+| 5:54 | Compare [answer accuracy and retrieval quality](../evaluation/RESULTS.md#invoice-review-checks-9-december-2026) in the 9 December run. |
+
+## Try the exercise
 
 **Start with the five-page [Finance inbox](finance-inbox.pdf).** It contains two Carl Lund Textiles ApS invoices, internal correspondence, a West Print ApS return request and a Hansen Textile Supply ApS invoice-matching sheet. All names, documents and amounts are fictional. You can run this as a five-minute exercise with the documents alone, or ask the live assistant and open its citations.
 

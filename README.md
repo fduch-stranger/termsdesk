@@ -2,11 +2,13 @@
 
 Finance readers ask which supplier term applies on a given date. Contract reviewers check extracted terms against the originals before publishing them.
 
-**[Watch the 70-second Finance demo](https://raw.githubusercontent.com/fduch-stranger/termsdesk/main/demo/supplier-agreement-assistant.mp4)** · [Captions](demo/supplier-agreement-assistant.en.srt) · [Try the exercise](demo/finance-desk.md) · [Requirements map](PROJECT-SCOPE.md)
+**[Watch the full walkthrough (6 min 41 sec)](demo/termsdesk-walkthrough.mp4)** · [Chapter guide](demo/finance-desk.md#walkthrough-chapters) · [English captions](demo/termsdesk-walkthrough.en.srt)
 
-The recording shows saved Bedrock responses in the local app.
+Follow a warehouse question from the register to the source clause. See how a reviewer checks a scanned agreement, then watch Finance match an August invoice and flag a September shortage. The demos replay saved results from Bedrock runs with fictional documents.
 
-Why does Finance recommend paying one invoice and holding another? The assistant reads purchase documents, matches quantities and prices, then links each decision to its sources. All sample companies and transactions are fictional. This teaching project does not initiate payments.
+[70-second introduction](demo/supplier-agreement-assistant.mp4) · [Try the exercise](demo/finance-desk.md#which-invoice-gets-paid-first) · [Requirements map](PROJECT-SCOPE.md)
+
+This teaching project does not initiate payments.
 
 ## Follow a Finance question through the code
 
