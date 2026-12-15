@@ -1,0 +1,11 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Derived page preview</title><link rel="stylesheet" href="{% static 'contracts/pdf-preview.css' %}"></head><body>
+<header class="preview-controls"><h1>Derived page preview</h1>
+<p class="signature-warning">Original retained unchanged. Signature appearance is not verified. Embedded attachments are not reviewed; agreement completeness cannot be confirmed.</p>
+<button disabled aria-describedby="original-reason">Download original PDF</button><p id="original-reason">Original browser download is restricted. Contact IT for retained-source investigation.</p>
+{% if disabled %}<p role="status">PDF access is temporarily disabled by IT; retained evidence is unchanged.</p>{% else %}
+<nav aria-label="Source pages"><button id="previous-page" type="button">Previous</button><form id="page-form"><label for="page-number">Original page</label><input id="page-number" type="number" min="1" value="1"><button>Go</button></form><button id="next-page" type="button">Next</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="fit-page" type="button">Fit width</button><button id="zoom-in" type="button" aria-label="Zoom in">+</button></nav>
+<p id="pdf-status" role="status" aria-live="polite">Loading derived page…</p>{% endif %}</header>
+{% if not disabled %}<main><img id="derived-page" alt="Derived original page; loading" hidden>
+<details><summary>Unreviewed OCR text — accessible interpretation</summary><p>Text may omit or misread content. Attachments and signatures are not validated.</p><pre id="page-text" tabindex="0">OCR text unavailable.</pre></details></main>
+{{ page_data|json_script:"page-data" }}<script src="{% static 'contracts/isolated-preview.js' %}" defer></script>{% endif %}</body></html>

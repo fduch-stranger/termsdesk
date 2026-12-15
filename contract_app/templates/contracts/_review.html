@@ -1,0 +1,21 @@
+<div class="panel" id="review-queue">
+<p class="eyebrow">TRADING TERMS</p>
+<div class="toolbar">
+<h2>Trading terms</h2>
+<div class="next-actions">{% if demo_ai_label and documents and agreement.status != 'unresolved metadata' and agreement.status != 'validated' and not next_step.offer_ai %}<form method="post" action="/agreements/{{ agreement.id }}/propose-terms/" class="inline ai-propose">{% csrf_token %}<button class="secondary" title="Demo: proposes draft terms from the attached file; every proposal needs review">{{ demo_ai_label }}</button></form>{% endif %}<a class="button secondary" href="/agreements/{{ agreement.id }}/terms/new/">Add a term</a></div>
+</div>
+{% if next_step.label == 'Start checking' %}<p class="muted">Check each draft against the contract, then approve it.</p>{% endif %}
+<table class="terms-table"><thead><tr><th>Type</th><th>In short</th><th>Status</th><th><span class="skip-label">Action</span></th></tr></thead><tbody>
+{% for e in queue %}<tr class="term-row{% if e.actionable_draft %} is-draft{% endif %}">
+<td class="term-type">{{ e.category_label }}</td>
+<td><span class="term-wording">{% if e.source_wording %}{{ e.source_wording }}{% else %}<span class="muted">No wording recorded</span>{% endif %}</span>
+{% if e.earlier %}<details class="earlier"><summary>Earlier revisions ({{ e.earlier|length }}{% if e.earlier_overflow %}+{% endif %})</summary>
+<ul>{% for r in e.earlier %}<li><a href="/agreements/{{ agreement.id }}/terms/{{ r.revision.id }}/">Revision {{ r.revision.revision }}</a> · {{ r.status_label }}</li>{% endfor %}</ul>
+{% if e.earlier_overflow %}<p><a href="/agreements/{{ agreement.id }}/history/">Full list in History</a></p>{% endif %}
+</details>{% endif %}
+<span class="help term-origin">{{ e.origin_label }} · revision {{ e.revision.revision }}{% if e.revision.effective_from %} · from {{ e.revision.effective_from|date:"j M Y" }}{% endif %}</span></td>
+<td><span class="badge{% if e.actionable_draft %} warning{% endif %}">{{ e.status_label }}</span></td>
+<td class="term-action"><a class="action-link" href="/agreements/{{ agreement.id }}/terms/{{ e.revision.id }}/">{% if e.actionable_draft %}Check and approve{% else %}Open term{% endif %} →</a></td>
+</tr>{% empty %}<tr><td colspan="4" class="muted">No terms yet. Let AI propose them, or add one yourself.</td></tr>{% endfor %}
+</tbody></table>
+</div>

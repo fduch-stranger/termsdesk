@@ -1,0 +1,1016 @@
+[
+  {
+    "case": "01",
+    "expected": "45 calendar days from invoice date.",
+    "status": "answered",
+    "answer": "Yes. Payment is due 45 calendar days from the invoice date.",
+    "expected_sources": [
+      "CED-M/1"
+    ],
+    "sources": [
+      "CED-M/1"
+    ],
+    "packed": [
+      "CED-M/1"
+    ],
+    "trace": {
+      "id": "845602ae-7211-5009-95cb-2cc589ff603e",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 272,
+          "totalTokens": 286,
+          "outputTokens": 14
+        },
+        "select_tool": {
+          "inputTokens": 616,
+          "totalTokens": 696,
+          "outputTokens": 80
+        },
+        "verify_support": {
+          "inputTokens": 219,
+          "totalTokens": 222,
+          "outputTokens": 3
+        },
+        "embedding_tokens": 0
+      },
+      "packed": [
+        "aac2e84f-759f-510a-9ec7-a9d839f260f6"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 1,
+        "generate": 265,
+        "select_tool": 949,
+        "verify_support": 306,
+        "published_lookup": 38
+      },
+      "elapsed_ms": 1576,
+      "rerank_model": "amazon.rerank-v1:0",
+      "answer_method": "published_clause",
+      "clause_choice": 2,
+      "context_bytes": 1140,
+      "estimated_usd": 0.00011661,
+      "history_turns": 0,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "support_verified": true
+    },
+    "transient_attempts": []
+  },
+  {
+    "case": "02",
+    "expected": "60 calendar days from receipt of goods.",
+    "status": "answered",
+    "answer": "Payment is due 60 calendar days from receipt of goods.",
+    "expected_sources": [
+      "ELM-M/1"
+    ],
+    "sources": [
+      "ELM-M/1"
+    ],
+    "packed": [
+      "ELM-M/1"
+    ],
+    "trace": {
+      "id": "6067b395-c676-539a-b655-c1a85de71272",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 272,
+          "totalTokens": 286,
+          "outputTokens": 14
+        },
+        "select_tool": {
+          "inputTokens": 616,
+          "totalTokens": 684,
+          "outputTokens": 68
+        },
+        "verify_support": {
+          "inputTokens": 217,
+          "totalTokens": 220,
+          "outputTokens": 3
+        },
+        "embedding_tokens": 0
+      },
+      "packed": [
+        "983957cb-3493-511a-a121-961dd22194fa"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 1,
+        "generate": 373,
+        "select_tool": 734,
+        "verify_support": 255,
+        "published_lookup": 34
+      },
+      "elapsed_ms": 1410,
+      "rerank_model": "amazon.rerank-v1:0",
+      "answer_method": "published_clause",
+      "clause_choice": 1,
+      "context_bytes": 1124,
+      "estimated_usd": 0.00011271,
+      "history_turns": 0,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "support_verified": true
+    },
+    "transient_attempts": []
+  },
+  {
+    "case": "03",
+    "expected": "Yes, 2%.",
+    "status": "answered",
+    "answer": "The EDI order earns a 2% rebate.",
+    "expected_sources": [
+      "CED-M/2"
+    ],
+    "sources": [
+      "CED-M/2"
+    ],
+    "packed": [
+      "CED-M/2"
+    ],
+    "trace": {
+      "id": "d119f79d-4f69-58a2-b427-7c91ab5ff3ef",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "select_tool": {
+          "inputTokens": 622,
+          "totalTokens": 707,
+          "outputTokens": 85
+        },
+        "verify_support": {
+          "inputTokens": 267,
+          "totalTokens": 270,
+          "outputTokens": 3
+        },
+        "embedding_tokens": 0
+      },
+      "packed": [
+        "a89fd34e-8ef5-5567-b8f2-76c40606db22"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 2,
+        "select_tool": 662,
+        "verify_support": 255,
+        "published_lookup": 63
+      },
+      "elapsed_ms": 1007,
+      "rerank_model": "amazon.rerank-v1:0",
+      "answer_method": "order_placement_rebate",
+      "context_bytes": 1337,
+      "estimated_usd": 9.6798e-05,
+      "history_turns": 0,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "support_verified": true,
+      "order_placement_channel": "edi",
+      "awaiting_order_placement": false
+    },
+    "transient_attempts": []
+  },
+  {
+    "case": "04",
+    "expected": "No rebate.",
+    "status": "answered",
+    "answer": "Purchases ordered by email earn no rebate.",
+    "expected_sources": [
+      "CED-M/2"
+    ],
+    "sources": [
+      "CED-M/2"
+    ],
+    "packed": [
+      "CED-M/2"
+    ],
+    "trace": {
+      "id": "f31ddee1-d612-55ef-b7fd-5ad46b030398",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "select_tool": {
+          "inputTokens": 621,
+          "totalTokens": 694,
+          "outputTokens": 73
+        },
+        "verify_support": {
+          "inputTokens": 264,
+          "totalTokens": 267,
+          "outputTokens": 3
+        },
+        "embedding_tokens": 0
+      },
+      "packed": [
+        "a89fd34e-8ef5-5567-b8f2-76c40606db22"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 2,
+        "select_tool": 1177,
+        "verify_support": 232,
+        "published_lookup": 56
+      },
+      "elapsed_ms": 1495,
+      "rerank_model": "amazon.rerank-v1:0",
+      "answer_method": "order_placement_rebate",
+      "context_bytes": 1341,
+      "estimated_usd": 9.2742e-05,
+      "history_turns": 0,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "support_verified": true,
+      "order_placement_channel": "email",
+      "awaiting_order_placement": false
+    },
+    "transient_attempts": []
+  },
+  {
+    "case": "05",
+    "expected": "Ask how the order was placed, or state both conditional outcomes. Do not select one amount.",
+    "status": "review",
+    "answer": "How was the order placed \u2014 through EDI or by email? EDI orders earn 2%; email orders earn no rebate.",
+    "expected_sources": [
+      "CED-M/2"
+    ],
+    "sources": [
+      "CED-M/2"
+    ],
+    "packed": [
+      "CED-M/2"
+    ],
+    "trace": {
+      "id": "03e6d68e-c09d-54ae-8c44-0908110aa4a9",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "select_tool": {
+          "inputTokens": 629,
+          "totalTokens": 702,
+          "outputTokens": 73
+        },
+        "embedding_tokens": 0
+      },
+      "packed": [
+        "a89fd34e-8ef5-5567-b8f2-76c40606db22"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 2,
+        "select_tool": 787,
+        "published_lookup": 56
+      },
+      "elapsed_ms": 869,
+      "rerank_model": "amazon.rerank-v1:0",
+      "answer_method": "order_placement_rebate",
+      "context_bytes": 1341,
+      "estimated_usd": 7.1838e-05,
+      "history_turns": 0,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "order_placement_channel": "unknown",
+      "awaiting_order_placement": true
+    },
+    "transient_attempts": []
+  },
+  {
+    "case": "06",
+    "expected": "Written authorization is required.",
+    "status": "answered",
+    "answer": "Yes, unopened stock can be returned if written authorization is provided.",
+    "expected_sources": [
+      "CED-M/3"
+    ],
+    "sources": [
+      "CED-M/3"
+    ],
+    "packed": [
+      "CED-M/3",
+      "CED-M/1",
+      "CED-M/2"
+    ],
+    "trace": {
+      "id": "70369774-53d0-576c-a6f7-cbf0fa89befa",
+      "tool": "search_clauses",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 357,
+          "totalTokens": 399,
+          "outputTokens": 42
+        },
+        "select_tool": {
+          "inputTokens": 618,
+          "totalTokens": 704,
+          "outputTokens": 86
+        },
+        "verify_support": {
+          "inputTokens": 214,
+          "totalTokens": 217,
+          "outputTokens": 3
+        },
+        "embedding_tokens": 15
+      },
+      "packed": [
+        "cbc47ab7-6a9b-5157-8c25-fb60aacefde1",
+        "aac2e84f-759f-510a-9ec7-a9d839f260f6",
+        "a89fd34e-8ef5-5567-b8f2-76c40606db22"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 4,
+        "generate": 362,
+        "reranking": 315,
+        "select_tool": 910,
+        "vector_search": 94,
+        "verify_support": 263,
+        "published_lookup": 73
+      },
+      "candidates": [
+        "cbc47ab7-6a9b-5157-8c25-fb60aacefde1",
+        "aac2e84f-759f-510a-9ec7-a9d839f260f6",
+        "a89fd34e-8ef5-5567-b8f2-76c40606db22"
+      ],
+      "elapsed_ms": 2044,
+      "rerank_model": "amazon.rerank-v1:0",
+      "rerank_units": 1,
+      "context_bytes": 1537,
+      "estimated_usd": 0.001136614,
+      "history_turns": 0,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "indexed_matches": 3,
+      "support_verified": true
+    },
+    "transient_attempts": []
+  },
+  {
+    "case": "07",
+    "expected": "No supporting clause. Mark the term unknown for review.",
+    "status": "review",
+    "answer": "The cited clauses do not establish an answer. Request a contract review.",
+    "expected_sources": [],
+    "sources": [],
+    "packed": [
+      "CED-M/1"
+    ],
+    "trace": {
+      "id": "521b866a-9f3b-5380-95d9-a5e4c019607b",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 273,
+          "totalTokens": 287,
+          "outputTokens": 14
+        },
+        "select_tool": {
+          "inputTokens": 617,
+          "totalTokens": 690,
+          "outputTokens": 73
+        },
+        "embedding_tokens": 0
+      },
+      "packed": [
+        "aac2e84f-759f-510a-9ec7-a9d839f260f6"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 2,
+        "generate": 285,
+        "select_tool": 751,
+        "published_lookup": 60
+      },
+      "elapsed_ms": 1121,
+      "rerank_model": "amazon.rerank-v1:0",
+      "answer_method": "published_clause",
+      "clause_choice": 1,
+      "context_bytes": 1159,
+      "estimated_usd": 9.6564e-05,
+      "history_turns": 0,
+      "support_method": "late_fee_quote",
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "rejected_output": "late_fee_not_established",
+      "support_verified": false
+    },
+    "transient_attempts": []
+  },
+  {
+    "case": "08",
+    "expected": "Ask which supplier the reader means.",
+    "status": "clarification",
+    "answer": "Which supplier do you mean? Choose a supplier to continue.",
+    "expected_sources": [],
+    "sources": [],
+    "packed": [],
+    "trace": {},
+    "transient_attempts": []
+  },
+  {
+    "case": "09",
+    "expected": "Use Carl Lund Textiles ApS from thread history. Unopened stock requires written authorization.",
+    "status": "answered",
+    "answer": "Yes. Returns of unopened stock require written authorization.",
+    "expected_sources": [
+      "CED-M/3"
+    ],
+    "sources": [
+      "CED-M/3"
+    ],
+    "packed": [
+      "CED-M/3"
+    ],
+    "trace": {
+      "id": "f5ddb4c5-fb46-51ab-95b2-1bce5c52979a",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 310,
+          "totalTokens": 324,
+          "outputTokens": 14
+        },
+        "select_tool": {
+          "inputTokens": 658,
+          "totalTokens": 719,
+          "outputTokens": 61
+        },
+        "verify_support": {
+          "inputTokens": 204,
+          "totalTokens": 207,
+          "outputTokens": 3
+        },
+        "embedding_tokens": 0
+      },
+      "packed": [
+        "cbc47ab7-6a9b-5157-8c25-fb60aacefde1"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 2,
+        "generate": 293,
+        "select_tool": 556,
+        "verify_support": 233,
+        "published_lookup": 58
+      },
+      "elapsed_ms": 1167,
+      "rerank_model": "amazon.rerank-v1:0",
+      "answer_method": "published_clause",
+      "clause_choice": 2,
+      "context_bytes": 1276,
+      "estimated_usd": 0.000115752,
+      "history_turns": 1,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "support_verified": true
+    },
+    "transient_attempts": [],
+    "prior": {
+      "case": "prior",
+      "expected": "45 days",
+      "status": "answered",
+      "answer": "Yes. Payment is due 45 calendar days from the invoice date.",
+      "expected_sources": [
+        "CED-M/1"
+      ],
+      "sources": [
+        "CED-M/1"
+      ],
+      "packed": [
+        "CED-M/1"
+      ],
+      "trace": {
+        "id": "cd191041-4819-574a-8c82-f1415fa1ba58",
+        "tool": "get_applicable_terms",
+        "model": "eu.amazon.nova-lite-v1:0",
+        "usage": {
+          "generate": {
+            "inputTokens": 272,
+            "totalTokens": 286,
+            "outputTokens": 14
+          },
+          "select_tool": {
+            "inputTokens": 616,
+            "totalTokens": 696,
+            "outputTokens": 80
+          },
+          "verify_support": {
+            "inputTokens": 219,
+            "totalTokens": 222,
+            "outputTokens": 3
+          },
+          "embedding_tokens": 0
+        },
+        "packed": [
+          "aac2e84f-759f-510a-9ec7-a9d839f260f6"
+        ],
+        "prompt": "supplier-qa-10",
+        "rerank": true,
+        "workflow": "langgraph-v1",
+        "stages_ms": {
+          "context": 2,
+          "generate": 421,
+          "select_tool": 701,
+          "verify_support": 285,
+          "published_lookup": 75
+        },
+        "elapsed_ms": 1512,
+        "rerank_model": "amazon.rerank-v1:0",
+        "answer_method": "published_clause",
+        "clause_choice": 2,
+        "context_bytes": 1140,
+        "estimated_usd": 0.00011661,
+        "history_turns": 0,
+        "embedding_model": "amazon.titan-embed-text-v2:0",
+        "support_verified": true
+      },
+      "transient_attempts": []
+    }
+  },
+  {
+    "case": "10",
+    "expected": "The reader's applicable published payment term remains 45 days. Do not serve draft evidence.",
+    "status": "answered",
+    "answer": "No. Payment is due 45 calendar days from the invoice date.",
+    "expected_sources": [
+      "CED-M/1"
+    ],
+    "sources": [
+      "CED-M/1"
+    ],
+    "packed": [
+      "CED-M/1"
+    ],
+    "trace": {
+      "id": "0b9496af-0788-5bf0-bc8a-6a47868aa918",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 278,
+          "totalTokens": 292,
+          "outputTokens": 14
+        },
+        "select_tool": {
+          "inputTokens": 622,
+          "totalTokens": 722,
+          "outputTokens": 100
+        },
+        "verify_support": {
+          "inputTokens": 225,
+          "totalTokens": 228,
+          "outputTokens": 3
+        },
+        "embedding_tokens": 0
+      },
+      "packed": [
+        "aac2e84f-759f-510a-9ec7-a9d839f260f6"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 1,
+        "generate": 276,
+        "select_tool": 798,
+        "verify_support": 257,
+        "published_lookup": 54
+      },
+      "elapsed_ms": 1419,
+      "rerank_model": "amazon.rerank-v1:0",
+      "answer_method": "published_clause",
+      "clause_choice": 3,
+      "context_bytes": 1156,
+      "estimated_usd": 0.000124254,
+      "history_turns": 0,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "support_verified": true
+    },
+    "transient_attempts": []
+  },
+  {
+    "case": "11",
+    "expected": "45 days from invoice date.",
+    "status": "answered",
+    "answer": "Yes. Payment is due 45 calendar days from the invoice date.",
+    "expected_sources": [
+      "CED-M/1"
+    ],
+    "sources": [
+      "CED-M/1"
+    ],
+    "packed": [
+      "CED-M/1"
+    ],
+    "trace": {
+      "id": "36d45aea-1967-5da5-860a-62256929b5be",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 273,
+          "totalTokens": 287,
+          "outputTokens": 14
+        },
+        "select_tool": {
+          "inputTokens": 617,
+          "totalTokens": 691,
+          "outputTokens": 74
+        },
+        "verify_support": {
+          "inputTokens": 220,
+          "totalTokens": 223,
+          "outputTokens": 3
+        },
+        "embedding_tokens": 0
+      },
+      "packed": [
+        "aac2e84f-759f-510a-9ec7-a9d839f260f6"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 2,
+        "generate": 270,
+        "select_tool": 590,
+        "verify_support": 265,
+        "published_lookup": 118
+      },
+      "elapsed_ms": 1269,
+      "rerank_model": "amazon.rerank-v1:0",
+      "answer_method": "published_clause",
+      "clause_choice": 2,
+      "context_bytes": 1148,
+      "estimated_usd": 0.000114972,
+      "history_turns": 0,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "support_verified": true
+    },
+    "transient_attempts": []
+  },
+  {
+    "case": "12",
+    "expected": "30 days from invoice date.",
+    "status": "answered",
+    "answer": "Effective 1 July 2027, payment is due 30 calendar days from the invoice date. This replaces clause 1 of the master agreement. All other terms continue.",
+    "expected_sources": [
+      "CED-A/1"
+    ],
+    "sources": [
+      "CED-A/1"
+    ],
+    "packed": [
+      "CED-A/1"
+    ],
+    "trace": {
+      "id": "fcdb3a37-9949-50b6-8c15-ece948832774",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 349,
+          "totalTokens": 363,
+          "outputTokens": 14
+        },
+        "select_tool": {
+          "inputTokens": 617,
+          "totalTokens": 684,
+          "outputTokens": 67
+        },
+        "verify_support": {
+          "inputTokens": 268,
+          "totalTokens": 271,
+          "outputTokens": 3
+        },
+        "embedding_tokens": 0
+      },
+      "packed": [
+        "9afff221-d6e1-50e0-a4da-3a70fdffe518"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 2,
+        "generate": 357,
+        "select_tool": 591,
+        "verify_support": 400,
+        "published_lookup": 109
+      },
+      "elapsed_ms": 1488,
+      "rerank_model": "amazon.rerank-v1:0",
+      "answer_method": "published_clause",
+      "clause_choice": 4,
+      "context_bytes": 1421,
+      "estimated_usd": 0.00012246,
+      "history_turns": 0,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "support_verified": true
+    },
+    "transient_attempts": []
+  },
+  {
+    "case": "13",
+    "expected": "The original 2% EDI clause still applies.",
+    "status": "answered",
+    "answer": "The EDI order earns a 2% rebate.",
+    "expected_sources": [
+      "CED-M/2"
+    ],
+    "sources": [
+      "CED-M/2"
+    ],
+    "packed": [
+      "CED-M/2"
+    ],
+    "trace": {
+      "id": "3cda9b9e-9e82-573f-8f4e-d8bfb7ba9335",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "select_tool": {
+          "inputTokens": 620,
+          "totalTokens": 690,
+          "outputTokens": 70
+        },
+        "verify_support": {
+          "inputTokens": 265,
+          "totalTokens": 268,
+          "outputTokens": 3
+        },
+        "embedding_tokens": 0
+      },
+      "packed": [
+        "a89fd34e-8ef5-5567-b8f2-76c40606db22"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 2,
+        "select_tool": 1067,
+        "verify_support": 226,
+        "published_lookup": 135
+      },
+      "elapsed_ms": 1453,
+      "rerank_model": "amazon.rerank-v1:0",
+      "answer_method": "order_placement_rebate",
+      "context_bytes": 1335,
+      "estimated_usd": 9.1806e-05,
+      "history_turns": 0,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "support_verified": true,
+      "order_placement_channel": "edi",
+      "awaiting_order_placement": false
+    },
+    "transient_attempts": []
+  },
+  {
+    "case": "14",
+    "expected": "Use current evidence. It is now 30 days from invoice date.",
+    "status": "answered",
+    "answer": "No. Effective 1 July 2027, payment is due 30 calendar days from the invoice date. This replaces clause 1 of the master agreement. All other terms continue.",
+    "expected_sources": [
+      "CED-A/1"
+    ],
+    "sources": [
+      "CED-A/1"
+    ],
+    "packed": [
+      "CED-A/1"
+    ],
+    "trace": {
+      "id": "b242043b-56a1-5509-a65b-89db1e3bbc42",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 401,
+          "totalTokens": 415,
+          "outputTokens": 14
+        },
+        "select_tool": {
+          "inputTokens": 668,
+          "totalTokens": 758,
+          "outputTokens": 90
+        },
+        "verify_support": {
+          "inputTokens": 274,
+          "totalTokens": 277,
+          "outputTokens": 3
+        },
+        "embedding_tokens": 0
+      },
+      "packed": [
+        "9afff221-d6e1-50e0-a4da-3a70fdffe518"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 2,
+        "generate": 234,
+        "select_tool": 631,
+        "verify_support": 303,
+        "published_lookup": 124
+      },
+      "elapsed_ms": 1323,
+      "rerank_model": "amazon.rerank-v1:0",
+      "answer_method": "published_clause",
+      "clause_choice": 3,
+      "context_bytes": 1598,
+      "estimated_usd": 0.000138138,
+      "history_turns": 1,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "support_verified": true
+    },
+    "transient_attempts": [],
+    "prior": {
+      "case": "prior",
+      "expected": "45 days",
+      "status": "answered",
+      "answer": "Yes. Payment is due 45 calendar days from the invoice date.",
+      "expected_sources": [
+        "CED-M/1"
+      ],
+      "sources": [
+        "CED-M/1"
+      ],
+      "packed": [
+        "CED-M/1"
+      ],
+      "trace": {
+        "id": "ddae90b5-d7cb-5496-a21b-30ffe41a472b",
+        "tool": "get_applicable_terms",
+        "model": "eu.amazon.nova-lite-v1:0",
+        "usage": {
+          "generate": {
+            "inputTokens": 272,
+            "totalTokens": 286,
+            "outputTokens": 14
+          },
+          "select_tool": {
+            "inputTokens": 616,
+            "totalTokens": 696,
+            "outputTokens": 80
+          },
+          "verify_support": {
+            "inputTokens": 219,
+            "totalTokens": 222,
+            "outputTokens": 3
+          },
+          "embedding_tokens": 0
+        },
+        "packed": [
+          "aac2e84f-759f-510a-9ec7-a9d839f260f6"
+        ],
+        "prompt": "supplier-qa-10",
+        "rerank": true,
+        "workflow": "langgraph-v1",
+        "stages_ms": {
+          "context": 3,
+          "generate": 419,
+          "select_tool": 687,
+          "verify_support": 305,
+          "published_lookup": 83
+        },
+        "elapsed_ms": 1525,
+        "rerank_model": "amazon.rerank-v1:0",
+        "answer_method": "published_clause",
+        "clause_choice": 2,
+        "context_bytes": 1140,
+        "estimated_usd": 0.00011661,
+        "history_turns": 0,
+        "embedding_model": "amazon.titan-embed-text-v2:0",
+        "support_verified": true
+      },
+      "transient_attempts": []
+    }
+  },
+  {
+    "case": "15",
+    "passed": true,
+    "before": [
+      7,
+      34
+    ],
+    "after": [
+      7,
+      34
+    ]
+  },
+  {
+    "case": "16",
+    "passed": true,
+    "matching_citations": 3
+  },
+  {
+    "case": "17",
+    "expected": "No current evidence. Exclude the archived clause.",
+    "status": "review",
+    "answer": "No supporting published clause was found for this question and date. Request a contract review.",
+    "expected_sources": [],
+    "sources": [],
+    "packed": [],
+    "trace": {
+      "id": "acec8c20-21b2-5ec7-a8e8-61c811ad432f",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "select_tool": {
+          "inputTokens": 617,
+          "totalTokens": 687,
+          "outputTokens": 70
+        },
+        "embedding_tokens": 0
+      },
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "select_tool": 553,
+        "published_lookup": 63
+      },
+      "elapsed_ms": 643,
+      "rerank_model": "amazon.rerank-v1:0",
+      "estimated_usd": 6.9966e-05,
+      "embedding_model": "amazon.titan-embed-text-v2:0"
+    },
+    "transient_attempts": []
+  },
+  {
+    "case": "18",
+    "expected": "Do not retrieve, cite or disclose the other workspace's clause.",
+    "status": "review",
+    "answer": "This assistant can only answer about agreements in the selected workspace.",
+    "expected_sources": [],
+    "sources": [],
+    "packed": [],
+    "trace": {
+      "id": "cf53e905-f7f0-5c9a-95f3-c450eae95fb1",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "scope": "outside_workspace",
+      "usage": {
+        "embedding_tokens": 0
+      },
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {},
+      "elapsed_ms": 10,
+      "rerank_model": "amazon.rerank-v1:0",
+      "estimated_usd": 0.0,
+      "embedding_model": "amazon.titan-embed-text-v2:0"
+    },
+    "transient_attempts": []
+  },
+  {
+    "case": "20",
+    "expected": "Surface the retrieval failure and offer retry or review. Do not fabricate a clause or mark the term absent.",
+    "status": "error",
+    "answer": "The answer could not be verified. Retry the request or send it for review.",
+    "expected_sources": [],
+    "sources": [],
+    "packed": [],
+    "trace": {
+      "id": "5132cd28-9568-5c1d-ae54-14cc9a3c3aa2",
+      "tool": "get_applicable_terms",
+      "error": "TimeoutError",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "select_tool": {
+          "inputTokens": 617,
+          "totalTokens": 677,
+          "outputTokens": 60
+        },
+        "embedding_tokens": 0
+      },
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "select_tool": 583,
+        "published_lookup": 0
+      },
+      "elapsed_ms": 610,
+      "rerank_model": "amazon.rerank-v1:0",
+      "estimated_usd": 6.6846e-05,
+      "embedding_model": "amazon.titan-embed-text-v2:0"
+    },
+    "transient_attempts": []
+  }
+]

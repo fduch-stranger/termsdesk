@@ -1,0 +1,54 @@
+{
+  "scenario": "Exploratory test: fee in a separately published schedule categorized as other. The dated payment lookup returned the deadline only.",
+  "case": "stated",
+  "question": "What penalty do we pay Carl Lund Textiles if an invoice is late?",
+  "added_clause": "Overdue invoices accrue interest at 1% per month on the unpaid balance.",
+  "response": {
+    "status": "review",
+    "answer": "The cited clauses do not establish an answer. Request a contract review.",
+    "sources": [],
+    "request_id": "dace9159-4823-5140-b877-7913b6b47de1",
+    "transient_attempts": []
+  },
+  "trace": {
+    "id": "dace9159-4823-5140-b877-7913b6b47de1",
+    "tool": "get_applicable_terms",
+    "model": "eu.amazon.nova-lite-v1:0",
+    "usage": {
+      "generate": {
+        "inputTokens": 352,
+        "totalTokens": 366,
+        "outputTokens": 14
+      },
+      "select_tool": {
+        "inputTokens": 620,
+        "totalTokens": 709,
+        "outputTokens": 89
+      },
+      "embedding_tokens": 0
+    },
+    "packed": [
+      "2a6f2fd5-0c10-5f59-8ad4-c8666cd232ca"
+    ],
+    "prompt": "supplier-qa-10",
+    "rerank": true,
+    "workflow": "langgraph-v1",
+    "stages_ms": {
+      "context": 3,
+      "generate": 263,
+      "select_tool": 768,
+      "published_lookup": 144
+    },
+    "elapsed_ms": 1211,
+    "rerank_model": "amazon.rerank-v1:0",
+    "answer_method": "published_clause",
+    "clause_choice": 1,
+    "context_bytes": 1433,
+    "estimated_usd": 0.000107952,
+    "history_turns": 0,
+    "support_method": "late_fee_quote",
+    "embedding_model": "amazon.titan-embed-text-v2:0",
+    "rejected_output": "late_fee_not_established",
+    "support_verified": false
+  }
+}

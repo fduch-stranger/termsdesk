@@ -1,0 +1,52 @@
+{
+  "question": "Please match Cedar Loom's July invoice CL-0701 against purchase order JR-271701 and goods receipt GR-270701-04. Do the quantities and prices match? How much should Juniper Retail pay, including VAT, and on what date is it due? Cite the documents supporting the match, amount and due date.",
+  "supplier": "Cedar Loom",
+  "as_of": "2027-07-01",
+  "before": {
+    "status": "review",
+    "answer": "The cited clauses do not establish an answer. Request a contract review.",
+    "sources": []
+  },
+  "after": {
+    "status": "answered",
+    "answer": "Invoice CL-0701 matches purchase order JR-271701 and goods receipt GR-270701-04. The order and invoice agree on 8 units of LT-OAT at DKK 200.00 each [S1, S2]. The warehouse accepted all 8 units [S3]. Pay DKK 2,000.00, including DKK 400.00 VAT on DKK 1,600.00 net [S1, S2]. Payment is due 31 July 2027, 30 calendar days from the invoice date of 1 July 2027 [S1, S4].",
+    "sources": [
+      {
+        "label": "S1",
+        "file": "samples/transactions/CL-0701-invoice.pdf",
+        "locator": {
+          "kind": "pdf_page",
+          "page": 1
+        },
+        "quote": "CL-0701 … Invoice 1 July 2027 / Currency DKK … ITEM / DESCRIPTION QTY NET UNIT DKK NET LINE DKK LT-OAT • Linen throw, oat 8 200.00 1,600.00 Net subtotal 1,600.00 VAT 25% 400.00 Amount due DKK 2,000.00"
+      },
+      {
+        "label": "S2",
+        "file": "samples/transactions/JR-271701-purchase-order.pdf",
+        "locator": {
+          "kind": "pdf_page",
+          "page": 1
+        },
+        "quote": "JR-271701 … Purchase order Issued 28 June 2027 / Wholesale buying / DKK … LINE / SUPPLIER SKU DESCRIPTION QTY NET UNIT DKK NET LINE DKK 10 / LT-OAT Linen throw, oat 8 200.00 1,600.00 Net order value DKK 1,600.00 VAT 25% DKK 400.00 Total order value DKK 2,000.00"
+      },
+      {
+        "label": "S3",
+        "file": "samples/transactions/GR-270701-04-goods-receipt.pdf",
+        "locator": {
+          "kind": "pdf_page",
+          "page": 1
+        },
+        "quote": "GR-270701-04 … Goods receipt Warehouse receiving copy / North dock / 1 July 2027, 08:35 … PRODUCT / SKU ORDERED RECEIVED ACCEPTED SHORT Linen throw, oat / LT-OAT 8 8 8 0"
+      },
+      {
+        "label": "S4",
+        "file": "samples/CED-A.docx",
+        "locator": {
+          "kind": "docx_paragraph",
+          "paragraph": 13
+        },
+        "quote": "Effective 1 July 2027, payment is due 30 calendar days from the invoice date. This replaces clause 1 of the master agreement. All other terms continue."
+      }
+    ]
+  }
+}

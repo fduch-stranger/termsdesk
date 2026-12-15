@@ -1,0 +1,18 @@
+<article class="desk-card">
+<h3>{{ card.title }}</h3><small>{{ card.caption }}</small>
+<p>{{ card.question }}</p>
+<form method="post" action="/api/v1/finance/questions">
+{% csrf_token %}
+<input type="hidden" name="supplier" value="{{ supplier.pk }}">
+<input type="hidden" name="as_of" value="{{ card.day }}">
+<input type="hidden" name="question" value="{{ card.question }}">
+<input type="hidden" name="desk_section" value="{{ section }}">
+<button type="submit" aria-label="Ask about {{ card.title }}">Ask Finance</button>
+</form>
+{% if card.turn %}
+<div class="desk-answer">
+<strong>{% if card.turn.trace.awaiting_order_placement %}Order placement needed{% elif card.turn.trace.awaiting_order_total %}Order total needed{% elif card.turn.status == 'review' %}Needs contract review{% elif card.turn.status == 'error' %}Request failed{% else %}Finance answer{% endif %}</strong>
+<p>{{ card.turn.answer }}</p>
+{% for source in card.turn.sources %}<p><a href="{{ source.url }}" target="_blank" rel="noopener">{{ source.title|default:"Open cited clause" }}{% if source.locator.page %} · page {{ source.locator.page }}{% elif source.locator.paragraph %} · paragraph {{ source.locator.paragraph }}{% endif %}</a></p>{% endfor %}
+</div>{% endif %}
+</article>

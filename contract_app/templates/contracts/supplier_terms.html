@@ -1,0 +1,9 @@
+{% extends 'contracts/base.html' %}{% load static %}{% block content %}<p class="eyebrow">FIND TERMS</p><h1>What applies for a supplier on a date?</h1>
+<p class="muted">Every approved term from all of the supplier's agreements, with the contract page it comes from.</p>
+<form class="panel supplier-search" method="get" action="/terms/">
+<div><label for="supplier-select">Supplier</label><select id="supplier-select" name="supplier_id" required><option value="">Choose a supplier</option>{% for s in suppliers %}<option value="{{ s.id }}"{% if selected == s.id|stringformat:"s" %} selected{% endif %}>{{ s.display_name }}</option>{% endfor %}</select></div>
+<div><label for="supplier-date">On date</label><input id="supplier-date" name="as_of" type="date" value="{{ as_of }}" required></div>
+<div><button>Show terms</button></div>
+</form>
+{% if selected %}<div id="supplier-terms" data-endpoint="/api/v1/suppliers/{{ selected }}/terms" data-as-of="{{ as_of }}" aria-live="polite"><p class="muted">Loading terms…</p></div>{% elif not suppliers %}<p class="panel empty">No published agreements yet.</p>{% endif %}
+{% endblock %}{% block scripts %}<script src="{% static 'contracts/app.js' %}" defer></script>{% endblock %}

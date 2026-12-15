@@ -1,0 +1,20 @@
+{% extends 'contracts/base.html' %}
+{% block content %}
+<p class="eyebrow">REPLACED TERMS</p><h1>{{ agreement.title }} — replacements</h1>
+<p><a href="/agreements/{{ agreement.id }}/">Back to agreement</a> · <a href="/agreements/{{ agreement.id }}/history/">Retained history</a></p>
+<p>Choose the reviewed predecessor and successor. A replacement changes precedence only within the confirmed dates and item/store/channel scope. Source conditions remain unevaluated; a replacement never executes a financial calculation.</p>
+{% if error %}<div class="error" role="alert"><h2>Replacement was not saved</h2><p>{{ error }}</p><p>Your entered fields are retained below. Compare the published records before resubmitting.</p></div>{% endif %}
+<section class="panel"><h2>Confirm a replacement</h2>
+{% if choices %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="confirm">
+<label>Predecessor — term replaced<select name="predecessor" required><option value="">Choose a published term</option>{% if entered.predecessor %}<option value="{{ entered.predecessor }}" selected>Previously selected predecessor — compare the current records below</option>{% endif %}{% for c in choices %}<option value="{{ c.token }}">{{ c.label }}</option>{% endfor %}</select></label>
+<label>Successor — replacement term<select name="successor" required><option value="">Choose a published term</option>{% if entered.successor %}<option value="{{ entered.successor }}" selected>Previously selected successor — compare the current records below</option>{% endif %}{% for c in choices %}<option value="{{ c.token }}">{{ c.label }}</option>{% endfor %}</select></label>
+<label>Effective start (inclusive)<input type="date" name="effective_from" required value="{{ entered.effective_from }}"></label>
+<label>Effective end (exclusive; blank only when open-ended)<input type="date" name="effective_to" value="{{ entered.effective_to }}"></label>
+<label>Confirmed scope (explicit items, stores and channels)<textarea name="scope" rows="12" required spellcheck="false">{{ entered.scope }}</textarea></label>
+<p class="help">Use each selector as {"kind":"all"} or {"kind":"listed","values":[…]}. Scope and dates must be contained in both published terms. Verify the displayed source records first. Choosing ALL explicitly confirms an unrestricted selector.</p>
+<button>Confirm reviewed replacement</button></form>
+{% else %}<p>Confirm supplier metadata and publish terms before recording replacement precedence.</p>{% endif %}</section>
+<section class="panel"><h2>Published records to compare</h2>{% for c in choices %}<details class="panel"><summary>{{ c.label }}</summary><p><a href="/agreements/{{ c.term.agreement_id }}/terms/{{ c.revision.id }}/">Open source-linked term</a></p><pre>{{ c.preview }}</pre></details>{% endfor %}</section>
+<section class="panel"><h2>Confirmed and revoked relationships</h2>{% for item in edges %}<article class="panel"><h3>{{ item.edge.status }} · revision {{ item.edge.revision }}</h3><p>{{ item.edge.predecessor.agreement.title }} → {{ item.edge.successor.agreement.title }}</p><p>Predecessor: {{ item.edge.predecessor_id }}<br>Successor: {{ item.edge.successor_id }}</p><p>{{ item.edge.effective_from }} to {{ item.edge.effective_to|default_if_none:'Open-ended' }} (exclusive) · Reviewed {{ item.edge.reviewed_at }}</p><pre>{{ item.scope }}</pre>
+{% if item.edge.status == 'confirmed' %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="revoke"><input type="hidden" name="edge" value="{{ item.token }}"><label>Reason for revocation<textarea name="reason" required>{{ entered.reason }}</textarea></label><button>Revoke this replacement</button></form>{% else %}<p>Revocation reason: {{ item.edge.revocation_reason }}</p>{% endif %}</article>{% empty %}<p>No replacement relationships have been recorded for this agreement.</p>{% endfor %}</section>
+{% endblock %}

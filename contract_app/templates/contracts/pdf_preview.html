@@ -1,0 +1,19 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retained source preview</title><link rel="stylesheet" href="{% static 'contracts/pdf-preview.css' %}"></head>
+<body>
+{% if pdf_disabled %}
+<main><h1>Retained PDF evidence</h1><p role="status">PDF access is temporarily disabled by IT; retained evidence is unchanged.</p>
+<p>Ask IT to investigate. Existing metadata and citations remain available.</p>
+{% if download_enabled %}<a href="/api/v1/documents/{{ document.id }}/content" target="_blank" rel="noopener">Download original PDF. Links and other features may work in your PDF reader.</a>{% else %}<button type="button" disabled aria-describedby="download-disabled-reason">Download original PDF</button><p id="download-disabled-reason">Original download is temporarily disabled by IT.</p>{% endif %}
+</main>
+{% else %}
+<header class="preview-controls">
+<p class="signature-warning">Signature appearance only — authenticity and document integrity are not verified.</p>
+<nav aria-label="Source pages"><button id="previous-page" type="button">Previous</button><form id="page-form"><label for="page-number">Page</label><input id="page-number" type="number" min="1" value="1"><button>Go</button></form><button id="next-page" type="button">Next</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="fit-page" type="button">Fit width</button><button id="zoom-in" type="button" aria-label="Zoom in">+</button></nav>
+<a id="original-source" href="/api/v1/documents/{{ document.id }}/content" target="_blank" rel="noopener">Download original PDF. Links and other features may work in your PDF reader.</a>
+{% if has_external_links %}<p>This original contains external links.</p>{% endif %}
+<p id="pdf-status" role="status" aria-live="polite">Loading retained evidence…</p>
+</header>
+<main><canvas id="pdf-page" aria-label="Retained PDF page"></canvas>
+<details><summary>Unreviewed page text — accessible interpretation</summary><p>Text extraction may omit or misread content. Verify commercial terms against the original page.</p><pre id="page-text" tabindex="0"></pre></details>
+</main><script type="module" src="{% static 'contracts/pdf-preview.js' %}"></script>{% endif %}</body></html>

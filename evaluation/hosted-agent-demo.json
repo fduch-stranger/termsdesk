@@ -1,0 +1,326 @@
+{
+  "recorded_on": "2026-12-08",
+  "aws_region": "eu-central-1",
+  "exchanges": {
+    "june": {
+      "question": "When does Jensen pay Carl Lund Textiles ApS?",
+      "rendered_exchange": "Carl Lund Textiles ApS · 30 Jun 2027\nWhen does Jensen pay Carl Lund Textiles ApS?\n\nPayment is due 45 calendar days from the invoice date.\n\nPayment is due 45 calendar days from the invoice date.\nS1 · Open contract, page 1\nRequest 308b0f6a-9584-56be-8c8b-9a091670cf0b",
+      "cloudwatch": {
+        "id": "308b0f6a-9584-56be-8c8b-9a091670cf0b",
+        "workflow": "langgraph-v1",
+        "prompt": "supplier-qa-9",
+        "model": "eu.amazon.nova-lite-v1:0",
+        "tool": "get_applicable_terms",
+        "stages_ms": {
+          "select_tool": 651,
+          "published_lookup": 96,
+          "context": 2,
+          "generate": 294,
+          "verify_support": 251
+        },
+        "usage": {
+          "embedding_tokens": 0,
+          "select_tool": {
+            "inputTokens": 658,
+            "outputTokens": 92,
+            "totalTokens": 750
+          },
+          "generate": {
+            "inputTokens": 315,
+            "outputTokens": 14,
+            "totalTokens": 329
+          },
+          "verify_support": {
+            "inputTokens": 217,
+            "outputTokens": 3,
+            "totalTokens": 220
+          }
+        },
+        "packed": [
+          "647529e5-bc90-59f9-8ef0-5532eec16de2"
+        ],
+        "context_bytes": 1311,
+        "history_turns": 1,
+        "status": "answered",
+        "answer_method": "published_clause",
+        "support_verified": true,
+        "elapsed_ms": 1316,
+        "estimated_usd": 0.000126828
+      }
+    },
+    "july": {
+      "question": "Is the payment term we discussed still current?",
+      "rendered_exchange": "Carl Lund Textiles ApS · 1 Jul 2027\nIs the payment term we discussed still current?\n\nNo. Effective 1 July 2027, payment is due 30 calendar days from the invoice date. This replaces clause 1 of the master agreement. All other terms continue.\n\nEffective 1 July 2027, payment is due 30 calendar days from the invoice date. This replaces clause 1 of the master agreement. All other terms continue.\nS1 · Open contract, paragraph 13\nRequest d3615bae-6610-5838-891c-ef38ce6a90cd",
+      "cloudwatch": {
+        "id": "d3615bae-6610-5838-891c-ef38ce6a90cd",
+        "workflow": "langgraph-v1",
+        "prompt": "supplier-qa-9",
+        "model": "eu.amazon.nova-lite-v1:0",
+        "tool": "get_applicable_terms",
+        "stages_ms": {
+          "select_tool": 624,
+          "published_lookup": 145,
+          "context": 4,
+          "generate": 264,
+          "verify_support": 307
+        },
+        "usage": {
+          "embedding_tokens": 0,
+          "select_tool": {
+            "inputTokens": 703,
+            "outputTokens": 84,
+            "totalTokens": 787
+          },
+          "generate": {
+            "inputTokens": 436,
+            "outputTokens": 14,
+            "totalTokens": 450
+          },
+          "verify_support": {
+            "inputTokens": 268,
+            "outputTokens": 3,
+            "totalTokens": 271
+          }
+        },
+        "packed": [
+          "76d06fdb-857f-520e-814e-3d4cdef882ad"
+        ],
+        "context_bytes": 1739,
+        "history_turns": 2,
+        "status": "answered",
+        "answer_method": "published_clause",
+        "support_verified": true,
+        "elapsed_ms": 1441,
+        "estimated_usd": 0.000141258
+      }
+    },
+    "missing": {
+      "question": "The supplier confirmed by email. What rebate do we earn?",
+      "rendered_exchange": "Carl Lund Textiles ApS · 1 Jul 2027\nThe supplier confirmed by email. What rebate do we earn?\nOrder placement needed\n\nHow was the order placed — through EDI or by email? EDI orders earn 2%; email orders earn no rebate.\n\nA 2% rebate applies to purchases ordered through EDI. Purchases ordered by email earn no rebate.\nS1 · Open contract, page 1\nRequest d14d64f4-c00c-5788-b4b0-0279a16077a1",
+      "cloudwatch": {
+        "id": "d14d64f4-c00c-5788-b4b0-0279a16077a1",
+        "workflow": "langgraph-v1",
+        "prompt": "supplier-qa-9",
+        "model": "eu.amazon.nova-lite-v1:0",
+        "tool": "get_applicable_terms",
+        "stages_ms": {
+          "select_tool": 551,
+          "published_lookup": 105,
+          "context": 2
+        },
+        "usage": {
+          "embedding_tokens": 0,
+          "select_tool": {
+            "inputTokens": 778,
+            "outputTokens": 70,
+            "totalTokens": 848
+          }
+        },
+        "packed": [
+          "2c4d8b01-f389-548d-90b4-0cf62b166d96"
+        ],
+        "context_bytes": 1906,
+        "history_turns": 3,
+        "status": "review",
+        "answer_method": "order_placement_rebate",
+        "elapsed_ms": 680,
+        "estimated_usd": 8.2524e-05
+      }
+    },
+    "reply": {
+      "question": "EDI",
+      "rendered_exchange": "Carl Lund Textiles ApS · 1 Jul 2027\nEDI\n\nThe EDI order earns a 2% rebate.\n\nA 2% rebate applies to purchases ordered through EDI. Purchases ordered by email earn no rebate.\nS1 · Open contract, page 1\nRequest 888c5907-5d2b-50b1-a844-155f0370bc2f",
+      "cloudwatch": {
+        "id": "888c5907-5d2b-50b1-a844-155f0370bc2f",
+        "workflow": "langgraph-v1",
+        "prompt": "supplier-qa-9",
+        "model": "eu.amazon.nova-lite-v1:0",
+        "tool": "get_applicable_terms",
+        "stages_ms": {
+          "published_lookup": 92,
+          "context": 1,
+          "verify_support": 265
+        },
+        "usage": {
+          "embedding_tokens": 0,
+          "verify_support": {
+            "inputTokens": 270,
+            "outputTokens": 3,
+            "totalTokens": 273
+          }
+        },
+        "packed": [
+          "2c4d8b01-f389-548d-90b4-0cf62b166d96"
+        ],
+        "context_bytes": 2065,
+        "history_turns": 4,
+        "status": "answered",
+        "answer_method": "order_placement_rebate",
+        "support_verified": true,
+        "elapsed_ms": 381,
+        "estimated_usd": 2.1996e-05
+      }
+    },
+    "return": {
+      "question": "Find the clause explaining how we can send unopened stock back.",
+      "rendered_exchange": "Carl Lund Textiles ApS · 1 Jul 2027\nFind the clause explaining how we can send unopened stock back.\n\nReturns of unopened stock require written authorization.\n\nReturns of unopened stock require written authorization.\nS1 · Open contract, page 1\nRequest 22a97839-9d51-5945-86c0-ab91857b0122",
+      "cloudwatch": {
+        "id": "22a97839-9d51-5945-86c0-ab91857b0122",
+        "workflow": "langgraph-v1",
+        "prompt": "supplier-qa-9",
+        "model": "eu.amazon.nova-lite-v1:0",
+        "tool": "search_clauses",
+        "stages_ms": {
+          "select_tool": 640,
+          "published_lookup": 94,
+          "vector_search": 71,
+          "reranking": 279,
+          "context": 2,
+          "generate": 347,
+          "verify_support": 212
+        },
+        "usage": {
+          "embedding_tokens": 14,
+          "select_tool": {
+            "inputTokens": 618,
+            "outputTokens": 75,
+            "totalTokens": 693
+          },
+          "generate": {
+            "inputTokens": 382,
+            "outputTokens": 37,
+            "totalTokens": 419
+          },
+          "verify_support": {
+            "inputTokens": 209,
+            "outputTokens": 3,
+            "totalTokens": 212
+          }
+        },
+        "indexed_matches": 3,
+        "candidates": [
+          "170857d7-362c-584b-b95b-7de11ad7427d",
+          "76d06fdb-857f-520e-814e-3d4cdef882ad",
+          "2c4d8b01-f389-548d-90b4-0cf62b166d96"
+        ],
+        "rerank_units": 1,
+        "packed": [
+          "170857d7-362c-584b-b95b-7de11ad7427d",
+          "76d06fdb-857f-520e-814e-3d4cdef882ad",
+          "2c4d8b01-f389-548d-90b4-0cf62b166d96"
+        ],
+        "context_bytes": 1640,
+        "history_turns": 0,
+        "status": "answered",
+        "support_verified": true,
+        "elapsed_ms": 1778,
+        "estimated_usd": 0.001132982
+      }
+    },
+    "weak": {
+      "question": "What late-payment penalty applies under the supplier agreement?",
+      "rendered_exchange": "Carl Lund Textiles ApS · 1 Jul 2027\nWhat late-payment penalty applies under the supplier agreement?\n\nNo late-payment penalty is specified in the provided passages.\n\nEffective 1 July 2027, payment is due 30 calendar days from the invoice date. This replaces clause 1 of the master agreement. All other terms continue.\nS1 · Open contract, paragraph 13\nRequest 1128d8ee-6b4d-59a6-b401-20997bbe9055",
+      "cloudwatch": {
+        "id": "1128d8ee-6b4d-59a6-b401-20997bbe9055",
+        "workflow": "langgraph-v1",
+        "prompt": "supplier-qa-9",
+        "model": "eu.amazon.nova-lite-v1:0",
+        "tool": "search_clauses",
+        "stages_ms": {
+          "select_tool": 664,
+          "published_lookup": 101,
+          "vector_search": 66,
+          "reranking": 232,
+          "context": 2,
+          "generate": 361,
+          "verify_support": 265
+        },
+        "usage": {
+          "embedding_tokens": 31,
+          "select_tool": {
+            "inputTokens": 874,
+            "outputTokens": 102,
+            "totalTokens": 976
+          },
+          "generate": {
+            "inputTokens": 639,
+            "outputTokens": 41,
+            "totalTokens": 680
+          },
+          "verify_support": {
+            "inputTokens": 242,
+            "outputTokens": 3,
+            "totalTokens": 245
+          }
+        },
+        "indexed_matches": 3,
+        "candidates": [
+          "76d06fdb-857f-520e-814e-3d4cdef882ad",
+          "170857d7-362c-584b-b95b-7de11ad7427d",
+          "2c4d8b01-f389-548d-90b4-0cf62b166d96"
+        ],
+        "rerank_units": 1,
+        "packed": [
+          "76d06fdb-857f-520e-814e-3d4cdef882ad",
+          "2c4d8b01-f389-548d-90b4-0cf62b166d96",
+          "170857d7-362c-584b-b95b-7de11ad7427d"
+        ],
+        "context_bytes": 2520,
+        "history_turns": 5,
+        "status": "answered",
+        "support_verified": true,
+        "elapsed_ms": 1728,
+        "estimated_usd": 0.001188642
+      }
+    },
+    "fee": {
+      "question": "What penalty do we pay Carl Lund Textiles if an invoice is late?",
+      "rendered_exchange": "Carl Lund Textiles ApS · 1 Jul 2027\nWhat penalty do we pay Carl Lund Textiles if an invoice is late?\nNeeds review\n\nThe retrieved clauses do not establish an answer. Request a contract review.\n\nRequest 8039fdd8-4db8-552b-9875-25c97fd46c6d",
+      "cloudwatch": {
+        "id": "8039fdd8-4db8-552b-9875-25c97fd46c6d",
+        "workflow": "langgraph-v1",
+        "prompt": "supplier-qa-9",
+        "model": "eu.amazon.nova-lite-v1:0",
+        "tool": "search_clauses",
+        "stages_ms": {
+          "select_tool": 555,
+          "published_lookup": 96,
+          "vector_search": 82,
+          "reranking": 216,
+          "context": 2,
+          "generate": 305
+        },
+        "usage": {
+          "embedding_tokens": 7,
+          "select_tool": {
+            "inputTokens": 620,
+            "outputTokens": 81,
+            "totalTokens": 701
+          },
+          "generate": {
+            "inputTokens": 384,
+            "outputTokens": 45,
+            "totalTokens": 429
+          }
+        },
+        "indexed_matches": 3,
+        "candidates": [
+          "76d06fdb-857f-520e-814e-3d4cdef882ad",
+          "2c4d8b01-f389-548d-90b4-0cf62b166d96",
+          "170857d7-362c-584b-b95b-7de11ad7427d"
+        ],
+        "rerank_units": 1,
+        "packed": [
+          "76d06fdb-857f-520e-814e-3d4cdef882ad",
+          "2c4d8b01-f389-548d-90b4-0cf62b166d96",
+          "170857d7-362c-584b-b95b-7de11ad7427d"
+        ],
+        "context_bytes": 1641,
+        "history_turns": 0,
+        "status": "review",
+        "elapsed_ms": 1277,
+        "estimated_usd": 0.001119024
+      }
+    }
+  }
+}

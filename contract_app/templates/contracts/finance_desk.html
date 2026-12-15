@@ -1,0 +1,33 @@
+{% extends 'contracts/base.html' %}
+{% block title %}The Finance desk · TermsDesk{% endblock %}
+{% block content %}
+<div class="finance-desk">
+<p class="eyebrow">JENSEN RETAIL A/S · FICTIONAL TRAINING DESK</p>
+<h1>Which invoice gets paid first?</h1>
+<p>You're covering accounts payable. Carl Lund Textiles ApS sent two invoices a day apart, just as a new agreement took effect. Decide which payment to schedule first.</p>
+<p><a class="button secondary" href="/ask/demo/inbox.pdf" target="_blank" rel="noopener">Open the Finance inbox (PDF)</a></p>
+<section class="panel" id="invoices">
+<h2>Schedule the two payments</h2>
+<p>Read the invoices on pages 1 and 2. Check the June payment term, then match the July invoice to its purchase order and goods receipt. Open the sources behind each answer.</p>
+<div class="grid">{% for card in invoices %}{% include 'contracts/finance_card.html' with section='invoices' %}{% endfor %}</div>
+{% if contracts|length == 2 %}
+<details><summary>Check your payment schedule</summary>
+<p>The 30 June invoice is due <strong>14 August</strong> under the original 45-day term. The 1 July invoice is due <strong>31 July</strong> under the new 30-day term. Schedule the July invoice first. Both clocks start on the invoice date.</p>
+<p><a href="{{ contracts.0 }}" target="_blank" rel="noopener">Read the original payment clause</a> · <a href="{{ contracts.1 }}" target="_blank" rel="noopener">Read the July amendment</a></p></details>
+{% else %}<p>The before-and-after exercise needs both published agreements. This workspace currently has only part of the exercise available.</p>{% endif %}
+</section>
+<section class="panel" id="requests">
+<h2>Reply to the warehouse and Finance</h2>
+<p>Two messages arrived on page 3 of your inbox. Decide what the warehouse needs before shipping the goods and whether Finance has evidence for a fee.</p>
+<div class="grid">{% for card in requests %}{% include 'contracts/finance_card.html' with section='requests' %}{% endfor %}</div>
+<details><summary>Check your replies</summary>
+<p><strong>To the warehouse</strong> · Get written authorization from Carl Lund Textiles ApS before returning the unopened stock. The July amendment changed payment terms only.</p>
+<p><strong>To accounts payable</strong> · Send the fee question for contract review. A payment deadline alone gives you no amount to enter. An unsuccessful search leaves the fee unknown.</p></details>
+</section>
+<section class="panel">
+<h2>Check two supplier exceptions</h2>
+<p>On <a href="/ask/demo/inbox.pdf#page=4" target="_blank" rel="noopener">page 4</a>, use the receiving record and West Print ApS email to decide which notebook line can ship back. On <a href="/ask/demo/inbox.pdf#page=5" target="_blank" rel="noopener">page 5</a>, compare Hansen Textile Supply ApS’s three billed freight charges with its delivery schedule.</p>
+<p><a href="/ask/">Ask Finance about a supplier</a></p>
+</section>
+</div>
+{% endblock %}

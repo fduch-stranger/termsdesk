@@ -1,0 +1,286 @@
+[
+  {
+    "case": "weak",
+    "question": "What late-payment penalty applies under the supplier agreement?",
+    "added_clause": null,
+    "response": {
+      "status": "review",
+      "answer": "The retrieved clauses do not establish an answer. Request a contract review.",
+      "sources": [],
+      "request_id": "f7b5e148-691b-5713-a102-1f8464e81840",
+      "transient_attempts": []
+    },
+    "trace": {
+      "id": "f7b5e148-691b-5713-a102-1f8464e81840",
+      "tool": "search_clauses",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 641,
+          "totalTokens": 723,
+          "outputTokens": 82
+        },
+        "select_tool": {
+          "inputTokens": 876,
+          "totalTokens": 1019,
+          "outputTokens": 143
+        },
+        "embedding_tokens": 19
+      },
+      "packed": [
+        "bd978c56-c4e6-5a81-86f4-fd6f793233c1",
+        "c8591d60-9998-5237-9787-1ed2a551d6cf",
+        "194388ad-5673-5383-9b46-0b3ae971c93c"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 5,
+        "generate": 551,
+        "reranking": 257,
+        "select_tool": 1040,
+        "vector_search": 101,
+        "published_lookup": 105
+      },
+      "candidates": [
+        "bd978c56-c4e6-5a81-86f4-fd6f793233c1",
+        "c8591d60-9998-5237-9787-1ed2a551d6cf",
+        "194388ad-5673-5383-9b46-0b3ae971c93c"
+      ],
+      "elapsed_ms": 2084,
+      "rerank_model": "amazon.rerank-v1:0",
+      "rerank_units": 1,
+      "context_bytes": 2525,
+      "estimated_usd": 0.001192326,
+      "history_turns": 5,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "indexed_matches": 3
+    }
+  },
+  {
+    "case": "fee",
+    "question": "What penalty do we pay Carl Lund Textiles if an invoice is late?",
+    "added_clause": null,
+    "response": {
+      "status": "review",
+      "answer": "The retrieved clauses do not establish an answer. Request a contract review.",
+      "sources": [],
+      "request_id": "eacc3cce-7ac2-560c-9a59-087ec03f69b3",
+      "transient_attempts": []
+    },
+    "trace": {
+      "id": "eacc3cce-7ac2-560c-9a59-087ec03f69b3",
+      "tool": "search_clauses",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 384,
+          "totalTokens": 429,
+          "outputTokens": 45
+        },
+        "select_tool": {
+          "inputTokens": 620,
+          "totalTokens": 701,
+          "outputTokens": 81
+        },
+        "embedding_tokens": 7
+      },
+      "packed": [
+        "bd978c56-c4e6-5a81-86f4-fd6f793233c1",
+        "c8591d60-9998-5237-9787-1ed2a551d6cf",
+        "194388ad-5673-5383-9b46-0b3ae971c93c"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "fallback": "rerank:ThrottlingException",
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 5,
+        "generate": 407,
+        "reranking": 1262,
+        "select_tool": 621,
+        "vector_search": 89,
+        "published_lookup": 104
+      },
+      "candidates": [
+        "bd978c56-c4e6-5a81-86f4-fd6f793233c1",
+        "c8591d60-9998-5237-9787-1ed2a551d6cf",
+        "194388ad-5673-5383-9b46-0b3ae971c93c"
+      ],
+      "elapsed_ms": 2511,
+      "rerank_model": "amazon.rerank-v1:0",
+      "context_bytes": 1641,
+      "estimated_usd": 0.000119024,
+      "history_turns": 0,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "indexed_matches": 3
+    }
+  },
+  {
+    "case": "stated",
+    "question": "What penalty do we pay Carl Lund Textiles if an invoice is late?",
+    "added_clause": "Overdue invoices accrue interest at 1% per month on the unpaid balance.",
+    "response": {
+      "status": "answered",
+      "answer": "1% per month on the unpaid balance.",
+      "sources": [
+        {
+          "label": "S1",
+          "id": "3df9547b-ca17-5a81-b04e-e017681ca8e8",
+          "category": "payment",
+          "quote": "Effective 1 July 2027, payment is due 30 calendar days from the invoice date. This replaces clause 1 of the master agreement. All other terms continue. Overdue invoices accrue interest at 1% per month on the unpaid balance.",
+          "document": "7d889c8c-efca-5d0e-bd2a-9e68b6389949",
+          "locator": {
+            "kind": "docx_paragraph",
+            "paragraph": 13
+          },
+          "conditional": false,
+          "conditions": [],
+          "conflict": false,
+          "url": "/documents/7d889c8c-efca-5d0e-bd2a-9e68b6389949/preview/"
+        }
+      ],
+      "request_id": "81a4870c-e0ad-5150-b80d-ed5048938c82",
+      "transient_attempts": []
+    },
+    "trace": {
+      "id": "81a4870c-e0ad-5150-b80d-ed5048938c82",
+      "tool": "search_clauses",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 400,
+          "totalTokens": 438,
+          "outputTokens": 38
+        },
+        "select_tool": {
+          "inputTokens": 620,
+          "totalTokens": 701,
+          "outputTokens": 81
+        },
+        "verify_support": {
+          "inputTokens": 284,
+          "totalTokens": 302,
+          "outputTokens": 18
+        },
+        "embedding_tokens": 7
+      },
+      "packed": [
+        "3df9547b-ca17-5a81-b04e-e017681ca8e8",
+        "c8591d60-9998-5237-9787-1ed2a551d6cf",
+        "194388ad-5673-5383-9b46-0b3ae971c93c"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 2,
+        "generate": 338,
+        "reranking": 1984,
+        "select_tool": 646,
+        "vector_search": 92,
+        "verify_support": 337,
+        "published_lookup": 69
+      },
+      "candidates": [
+        "3df9547b-ca17-5a81-b04e-e017681ca8e8",
+        "c8591d60-9998-5237-9787-1ed2a551d6cf",
+        "194388ad-5673-5383-9b46-0b3ae971c93c"
+      ],
+      "elapsed_ms": 3495,
+      "rerank_model": "amazon.rerank-v1:0",
+      "rerank_units": 1,
+      "context_bytes": 1713,
+      "estimated_usd": 0.001145856,
+      "history_turns": 0,
+      "support_method": "late_fee_quote",
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "indexed_matches": 3,
+      "support_verified": true
+    }
+  },
+  {
+    "case": "waived",
+    "question": "What penalty do we pay Carl Lund Textiles if an invoice is late?",
+    "added_clause": "We waive all late-payment fees and interest on overdue invoices.",
+    "response": {
+      "status": "answered",
+      "answer": "We do not pay any penalty to Carl Lund Textiles if an invoice is late.",
+      "sources": [
+        {
+          "label": "S1",
+          "id": "9838ceea-4e54-5c10-a258-c3ed3bc910fd",
+          "category": "payment",
+          "quote": "Effective 1 July 2027, payment is due 30 calendar days from the invoice date. This replaces clause 1 of the master agreement. All other terms continue. We waive all late-payment fees and interest on overdue invoices.",
+          "document": "4212b17c-240f-50da-b5be-9ced21845adb",
+          "locator": {
+            "kind": "docx_paragraph",
+            "paragraph": 13
+          },
+          "conditional": false,
+          "conditions": [],
+          "conflict": false,
+          "url": "/documents/4212b17c-240f-50da-b5be-9ced21845adb/preview/"
+        }
+      ],
+      "request_id": "48c91b25-655a-5a5b-803b-6c731c8fcfc4",
+      "transient_attempts": []
+    },
+    "trace": {
+      "id": "48c91b25-655a-5a5b-803b-6c731c8fcfc4",
+      "tool": "search_clauses",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 397,
+          "totalTokens": 442,
+          "outputTokens": 45
+        },
+        "select_tool": {
+          "inputTokens": 620,
+          "totalTokens": 701,
+          "outputTokens": 81
+        },
+        "verify_support": {
+          "inputTokens": 288,
+          "totalTokens": 303,
+          "outputTokens": 15
+        },
+        "embedding_tokens": 7
+      },
+      "packed": [
+        "9838ceea-4e54-5c10-a258-c3ed3bc910fd",
+        "c8591d60-9998-5237-9787-1ed2a551d6cf",
+        "194388ad-5673-5383-9b46-0b3ae971c93c"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "fallback": "rerank:ThrottlingException",
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 3,
+        "generate": 355,
+        "reranking": 2031,
+        "select_tool": 626,
+        "vector_search": 104,
+        "verify_support": 543,
+        "published_lookup": 75
+      },
+      "candidates": [
+        "9838ceea-4e54-5c10-a258-c3ed3bc910fd",
+        "c8591d60-9998-5237-9787-1ed2a551d6cf",
+        "194388ad-5673-5383-9b46-0b3ae971c93c"
+      ],
+      "elapsed_ms": 3756,
+      "rerank_model": "amazon.rerank-v1:0",
+      "context_bytes": 1706,
+      "estimated_usd": 0.000147182,
+      "history_turns": 0,
+      "support_method": "late_fee_quote",
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "indexed_matches": 3,
+      "support_verified": true
+    }
+  }
+]

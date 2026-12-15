@@ -1,0 +1,23 @@
+{% extends 'contracts/base.html' %}
+{% block title %}Document index · TermsDesk{% endblock %}
+{% block content %}
+<p><a href="/documents/">Contract files</a></p>
+<h1>{{ document.original_filename }}</h1>
+<p>Index status: <strong>{{ record.status|default:"Not indexed" }}</strong>{% if record %} · Version {{ record.version }} · {{ chunk_count }} clause{{ chunk_count|pluralize }}{% endif %}</p>
+{% if record.error %}<p role="alert">Processing error: {{ record.error }}</p>{% endif %}
+{% if record.previous_id %}<p><a href="/api/v1/documents/{{ record.previous_id }}/knowledge/">Previous source version</a></p>{% endif %}
+{% if record %}
+<p><a href="metadata.json">Download metadata (JSON)</a>{% if record.markdown %} · <a href="source.md">Download extracted text (Markdown)</a>{% endif %}</p>
+<form class="panel" method="post">{% csrf_token %}
+  <label for="category">Document category</label>
+  <select name="category" id="category">{% for choice in categories %}<option {% if record.category == choice %}selected{% endif %}>{{ choice }}</option>{% endfor %}</select>
+  <label for="tags">Labels, separated by commas</label>
+  <input id="tags" name="tags" value="{{ record.tags|join:', ' }}">
+  <button name="action" value="edit">Save labels</button>
+</form>
+{% endif %}
+<form method="post">{% csrf_token %}
+  {% if not record or record.status == "error" or record.status == "archived" %}<button name="action" value="index">Queue indexing</button>
+  {% else %}<button class="secondary" name="action" value="archive">Archive from Finance search</button>{% endif %}
+</form>
+{% endblock %}

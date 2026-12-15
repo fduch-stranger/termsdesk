@@ -1,0 +1,38 @@
+{% extends 'contracts/base.html' %}{% load static %}
+{% block content %}
+<h1>Final check before publishing</h1>
+{% if review_error %}<div class="warning" role="alert">{{ review_error }}</div><p>{{ error_code }}</p>{% else %}
+<p><a href="/agreements/{{ review.agreement.id }}/">‹ {{ review.agreement.title }}</a></p>
+<p>Publishing makes the approved terms of this agreement visible to Finance users. Publish once every commercial clause in the contract is captured as a term, or listed below as unclear.</p>
+<details><summary>What happens to drafts and rejected proposals?</summary><p>Discarding a wrong or duplicate draft does not change the contract, and any published version stays in place. A clause marked unclear is shown to Finance as a warning with its quote, never as an approved value.</p></details>
+{% if demo_ai_label %}<section class="panel ai-check" id="ai-missing"><p class="eyebrow">AI CHECK</p><h2>Is anything missing?</h2>
+<p class="muted">AI reads the whole contract and lists commercial clauses that no trading term covers yet. It changes nothing: you decide what to add.</p>
+<form method="post" action="/agreements/{{ agreement_id }}/check-missing/" class="inline ai-propose">{% csrf_token %}<button class="secondary">{% if ai_missing is None %}Check with AI{% else %}Check again{% endif %}</button></form>
+{% if ai_missing %}<ul class="ai-findings">{% for f in ai_missing %}<li><div><span class="badge">{{ f.category_label|default:f.category }}</span> <span class="help">{{ f.where }}</span>
+<blockquote>“{{ f.quote }}”</blockquote>{% if f.why %}<p class="help">{{ f.why }}</p>{% endif %}</div>
+<form method="post" action="/agreements/{{ agreement_id }}/missing/{{ forloop.counter0 }}/add/">{% csrf_token %}<button class="secondary small">Add as draft</button></form></li>{% endfor %}</ul>
+{% elif ai_missing is not None %}<p class="notice">AI found no commercial clause that is not covered yet.</p>{% endif %}</section>{% endif %}
+<form id="completeness-form">
+{% csrf_token %}
+{% for row in review.rows %}
+<fieldset class="panel" data-review-row="{{ forloop.counter0 }}"><legend>{{ row.category_label }} · {{ row.status_label }}</legend>
+<p>{% if row.published_revision_id %}An earlier published value remains in place.{% else %}No value is currently published for this clause.{% endif %}</p>
+<p>Contract: {% for citation in row.citations %}<a href="/documents/{{ citation.document_id }}/preview/" target="_blank" rel="noopener">Quote {{ forloop.counter }} · {{ citation.where }}</a> {% empty %}Quote unavailable. Ask IT to check the contract file.{% endfor %}</p>
+{% if row.candidate %}
+<label>Clause decision<select name="outcome" required><option value="">Choose a decision</option><option value="discarded">Discard invalid or duplicate proposal</option><option value="unresolved">Clause stays unclear (Finance is warned)</option></select></label>
+<label>Explanation<textarea name="note" maxlength="500" required></textarea></label>
+{% endif %}
+<div data-warning-controls {% if row.candidate %}hidden{% endif %}>
+<label>Quote to warn with<select name="citation_id" {% if not row.candidate %}required{% endif %}><option value="">Choose a quote</option>{% for citation in row.citations %}<option value="{{ citation.id }}">Quote {{ forloop.counter }} · {{ citation.where }}</option>{% endfor %}</select></label>
+<label>Why it is unclear<select name="reason" {% if not row.candidate %}required{% endif %}><option value="">Choose a reason</option><option value="absent">Not in the contract</option><option value="ambiguous">Ambiguous</option><option value="unreadable">Unreadable</option><option value="not_applicable">Does not apply</option></select></label>
+</div></fieldset>
+{% empty %}<p class="notice">Nothing to decide: there are no open drafts, rejected or withdrawn terms.</p>{% endfor %}
+<label><input type="checkbox" name="attestation" required> I checked that every commercial clause in the contract is captured as a term or listed above.</label>
+<p>{% if ai_missing %}<p class="warning" id="ai-missing-reminder">AI listed {{ ai_missing|length }} clause{{ ai_missing|pluralize }} that no term covers yet. Add {{ ai_missing|length|pluralize:"it,them" }} as a draft above, or check {{ ai_missing|length|pluralize:"it,them" }} against the contract before publishing.</p>{% endif %}<button type="submit">Publish to Finance</button></p>
+<div id="completeness-status" role="status" tabindex="-1"></div>
+<a id="completeness-reload" href="" hidden>Reload current state (clears unsaved decisions)</a>
+</form>
+{{ review|json_script:'completeness-config' }}
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'contracts/completeness.js' %}" defer></script>{% endblock %}

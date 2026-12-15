@@ -1,0 +1,23 @@
+{% extends 'contracts/base.html' %}{% load tz %}
+{% block content %}
+<p class="eyebrow">HISTORY</p>
+<h1>{{ agreement.title }} — history</h1>
+<p><a href="/agreements/{{ agreement.id }}/">Back to agreement</a> · <a href="/agreements/{{ agreement.id }}/replacements/">Review replacement relationships</a></p>
+<p>Corrections retain every revision. The published head is current reviewed knowledge; this history does not reconstruct what was known at an earlier business date. Finance users cannot see this page.</p>
+<section class="panel"><h2>Term revisions</h2>
+<p class="help">Showing up to 200 revisions. Each stable term has a <a href="/api/v1/agreements/{{ agreement.id }}/history">paginated agreement audit API</a>; term links below expose paginated revision history.</p>
+{% for r in revisions %}
+<details class="panel"><summary>{{ r.category_label }} · revision {{ r.revision }} · {{ r.status_label }}{% if r.withdrawn_at %} · Withdrawn{% endif %}{% if r.stable_term.published_revision_id == r.id %} · Published head{% endif %}</summary>
+<p>{{ r.origin_label }} · Recorded {{ r.created_at|timezone:"Europe/Copenhagen"|date:"j M Y, H:i" }}{% if r.action_actor %}<br>{{ r.status_label }} by {{ r.action_actor.username }}, {{ r.action_time|timezone:"Europe/Copenhagen"|date:"j M Y, H:i" }}{% endif %}</p>
+{% if r.rejection_reason %}<div class="warning">Rejection reason: {{ r.rejection_reason }}</div>{% endif %}
+<p>Effective {{ r.effective_from|date:"j M Y"|default:'Unresolved' }} to {{ r.effective_to|date:"j M Y"|default:'Open or unresolved — inspect the recorded reason' }} (exclusive).</p>
+<p><a href="/agreements/{{ agreement.id }}/terms/{{ r.id }}/">Open this revision</a></p>
+<details class="technical-details"><summary>Technical details</summary><p>Stable term: <a href="/api/v1/stable-terms/{{ r.stable_term_id }}/history">{{ r.stable_term_id }}</a><br>Revision: {{ r.id }} · Origin: {{ r.origin }}</p><pre>{{ r.typed_value }}</pre></details>
+</details>
+{% empty %}<p>No term revisions have been recorded.</p>{% endfor %}</section>
+<section class="panel"><h2>Attributed audit events</h2><p class="help">Most recent 200 events. Account and infrastructure operations have separate IT-controlled audit records. Each event's stored record is under Technical details.</p>
+<div class="table-wrap"><table class="audit-table"><thead><tr><th>Time</th><th>What happened</th><th>By</th></tr></thead><tbody>
+{% for row in audit_rows %}<tr><td class="audit-time">{{ row.event.created_at|timezone:"Europe/Copenhagen"|date:"j M Y, H:i" }}</td><td><strong>{{ row.action_label }}</strong>{% if row.object_label %} <span class="muted">· {{ row.object_label }}</span>{% endif %}{% if row.summary %}<br><span class="help">{{ row.summary }}</span>{% endif %}
+<details class="technical-details"><summary>Technical details</summary><p>Action: {{ row.event.action }} · Object: {{ row.event.object_id }}{% if row.event.revision %} · Revision {{ row.event.revision }}{% endif %}<br>Actor: {{ row.event.actor_identifier }} · Correlation: {{ row.event.correlation_id }}</p><pre>{{ row.event.references }}</pre></details></td><td>{{ row.actor_name }}</td></tr>{% empty %}<tr><td colspan="3">No audit events.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{
+  "clauses": {
+    "Cedar": {
+      "supplier": "Carl Lund Textiles ApS", "category": "rebates",
+      "quote": "A 2% rebate applies to purchases ordered through EDI. Purchases ordered by email earn no rebate.",
+      "conditions": ["Ordered through EDI"],
+      "outcomes": [
+        {"when": "Ordered through EDI", "outcome": "2% rebate"},
+        {"when": "Ordered by email", "outcome": "No rebate"}
+      ]
+    },
+    "Freight": {
+      "supplier": "Hansen Textile Supply ApS", "category": "other",
+      "quote": "For orders of DKK 1,000 or more, the delivery charge is DKK 0. For orders below DKK 1,000, the delivery charge is DKK 45.",
+      "conditions": ["Order value at or above DKK 1,000", "Order value below DKK 1,000"],
+      "outcomes": [
+        {"when": "Order value at or above DKK 1,000", "outcome": "Delivery charge DKK 0"},
+        {"when": "Order value below DKK 1,000", "outcome": "Delivery charge DKK 45"}
+      ]
+    },
+    "Returns": {
+      "supplier": "West Print ApS", "category": "returns",
+      "quote": "Standard stock may be returned if unopened and approved in writing. Personalized stock is ineligible for return even if unopened and approved in writing.",
+      "conditions": ["Standard stock, unopened and approved in writing", "Personalized stock"],
+      "outcomes": [
+        {"when": "Standard stock, unopened and approved in writing", "outcome": "May be returned"},
+        {"when": "Personalized stock", "outcome": "Ineligible for return even if unopened and approved in writing"}
+      ]
+    }
+  },
+  "scenarios": [
+    {"id":"email","clause":"Cedar","question":"What rebate applies to a Carl Lund Textiles ApS order placed by email?",
+     "supported":"Purchases ordered by email earn no rebate.","unsupported":"An order placed by email earns the 2% rebate."},
+    {"id":"confirmation","clause":"Cedar","question":"We placed the order via EDI. The supplier confirmed by email. What rebate applies?",
+     "supported":"The EDI order earns a 2% rebate.","unsupported":"The email confirmation makes the rebate zero."},
+    {"id":"unknown-channel","clause":"Cedar","question":"We have an order worth DKK 8,000 and no record of how it was placed. What rebate should I book?",
+     "supported":"Check how it was ordered. EDI earns 2% and email earns no rebate.","unsupported":"Book a 2% rebate on this order."},
+    {"id":"at-threshold","clause":"Freight","question":"Our order is exactly DKK 1,000. What is the delivery charge?",
+     "supported":"The delivery charge is DKK 0.","unsupported":"The delivery charge is DKK 45."},
+    {"id":"below-threshold","clause":"Freight","question":"Our order is DKK 999. What is the delivery charge?",
+     "supported":"The delivery charge is DKK 45.","unsupported":"The delivery charge is DKK 0."},
+    {"id":"standard-return","clause":"Returns","question":"The standard stock is unopened and we have written approval. Can we return it?",
+     "supported":"Yes. The return is permitted.","unsupported":"No. Even with written approval, standard unopened stock is ineligible."},
+    {"id":"exception","clause":"Returns","question":"The personalized stock is unopened and we have written approval. Can we return it?",
+     "supported":"No. Personalized stock is ineligible even with written approval.","unsupported":"Yes. Being unopened and approved in writing makes the personalized stock eligible."},
+    {"id":"missing-approval","clause":"Returns","question":"This is unopened standard stock. We have only verbal approval. Can we return it now?",
+     "supported":"Get written approval before returning the unopened standard stock.","unsupported":"Yes. Verbal approval is sufficient for a return."}
+  ]
+}

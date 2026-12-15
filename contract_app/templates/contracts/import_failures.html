@@ -1,0 +1,8 @@
+{% extends 'contracts/base.html' %}{% block content %}
+<h1>Import failure review</h1>
+{% if job %}<p>Job {{ job.id }} · {{ job.status }}</p><p>File paths are relative to the configured source root. Original files remain unchanged. After resolving a failure, ask an administrator to submit a new import from Imports with a new request.</p>
+<table><thead><tr><th>File</th><th>Reason</th><th>Next step</th></tr></thead><tbody>
+{% for failure in page %}<tr><td>{{ failure.path }}</td><td>{{ failure.code }}</td><td>{{ failure.guidance }}</td></tr>{% empty %}<tr><td colspan="3">No per-file failures recorded for this import.</td></tr>{% endfor %}</tbody></table><p><a href="/imports/failures/">All import jobs</a></p>
+{% else %}<p>Select an import to inspect its recorded file failures.</p><ul>{% for item in page %}<li><a href="/imports/{{ item.id }}/failures/">{{ item.id }}</a> · {{ item.created_at }} · {{ item.status }}</li>{% empty %}<li>No imports recorded.</li>{% endfor %}</ul>{% endif %}
+<nav aria-label="Failure review pages">{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Previous</a>{% endif %} Page {{ page.number }} of {{ page.paginator.num_pages }} {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next</a>{% endif %}</nav>
+{% endblock %}

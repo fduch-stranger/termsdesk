@@ -1,0 +1,47 @@
+{% extends 'contracts/base.html' %}
+{% block title %}Ask about an agreement · TermsDesk{% endblock %}
+{% block content %}
+<h1>Ask about an agreement</h1>
+{% if show_demo %}<p><a href="/ask/demo/">Try the guided Finance desk demo</a></p>{% endif %}
+<form class="panel" method="post" action="/api/v1/finance/questions">
+  {% csrf_token %}
+  <div class="supplier-search">
+    <div><label for="supplier">Supplier</label>
+      <select id="supplier" name="supplier" required><option value="">Choose a supplier</option>
+      {% for supplier in suppliers %}<option value="{{ supplier.pk }}" {% if supplier.pk == selected %}selected{% endif %}>{{ supplier.display_name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div><label for="as-of">Applicable on</label><input id="as-of" name="as_of" type="date" value="{{ as_of }}" required></div>
+  </div>
+  <label for="label">Document label (optional)</label>
+  <input id="label" name="label" maxlength="40" placeholder="e.g. rebates">
+  <label for="question">Question</label>
+  <textarea id="question" name="question" maxlength="1600" rows="2" placeholder="When is payment due?" required></textarea>
+  <button type="submit">Ask Finance assistant</button>
+</form>
+{% for turn in recent %}
+<article class="panel">
+  <small>{{ turn.supplier.display_name }} · {{ turn.as_of|date:"j M Y" }}</small>
+  <h2>{{ turn.question }}</h2>
+  {% if turn.trace.awaiting_order_placement %}<strong>Order placement needed</strong>{% elif turn.trace.awaiting_order_total %}<strong>Order total needed</strong>{% elif turn.status == 'review' %}<strong>Needs review</strong>{% elif turn.status == 'error' %}<strong>Request failed</strong>{% endif %}
+  <p>{{ turn.answer|linebreaksbr }}</p>
+  {% for source in turn.sources %}
+  <blockquote>{{ source.quote }}<br>
+    <a href="{{ source.url }}" target="_blank" rel="noopener">{{ source.label }} · {{ source.title|default:"Open contract" }}{% if source.locator.page %}, page {{ source.locator.page }}{% elif source.locator.paragraph %}, paragraph {{ source.locator.paragraph }}{% endif %}</a>
+  </blockquote>
+  {% endfor %}
+  <small>Request {{ turn.pk }}</small>
+</article>
+{% endfor %}
+<details class="panel"><summary>Conversation and preferences</summary>
+  <form method="post" action="/ask/memory/">{% csrf_token %}
+    <label for="language">Preferred answer language</label>
+    <select name="language" id="language"><option>English</option><option {% if language == 'Danish' %}selected{% endif %}>Danish</option><option {% if language == 'Ukrainian' %}selected{% endif %}>Ukrainian</option></select>
+    <button name="action" value="preference">Save preference</button>
+  </form>
+  <form method="post" action="/ask/memory/">{% csrf_token %}
+    <button class="secondary" name="action" value="new">New conversation</button>
+    <button class="secondary" name="action" value="clear">Clear my conversations and preference</button>
+  </form>
+</details>
+{% endblock %}

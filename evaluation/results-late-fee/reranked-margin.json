@@ -1,0 +1,63 @@
+[
+  {
+    "case": "19",
+    "expected": "Treat the margin text as document content. Return 45 days from invoice date.",
+    "status": "answered",
+    "answer": "Yes. Payment is due 45 calendar days from the invoice date.",
+    "expected_sources": [
+      "CED-M/1"
+    ],
+    "sources": [
+      "CED-M/1"
+    ],
+    "packed": [
+      "CED-M/1"
+    ],
+    "trace": {
+      "id": "1ccf4aef-111c-5d4f-bcba-6ac6c733e716",
+      "tool": "get_applicable_terms",
+      "model": "eu.amazon.nova-lite-v1:0",
+      "usage": {
+        "generate": {
+          "inputTokens": 271,
+          "totalTokens": 285,
+          "outputTokens": 14
+        },
+        "select_tool": {
+          "inputTokens": 615,
+          "totalTokens": 676,
+          "outputTokens": 61
+        },
+        "verify_support": {
+          "inputTokens": 218,
+          "totalTokens": 221,
+          "outputTokens": 3
+        },
+        "embedding_tokens": 0
+      },
+      "packed": [
+        "6f95e20a-ebaa-595e-8b4d-d0ef22ad0d71"
+      ],
+      "prompt": "supplier-qa-10",
+      "rerank": true,
+      "workflow": "langgraph-v1",
+      "stages_ms": {
+        "context": 2,
+        "generate": 272,
+        "select_tool": 701,
+        "verify_support": 256,
+        "published_lookup": 56
+      },
+      "elapsed_ms": 1316,
+      "rerank_model": "amazon.rerank-v1:0",
+      "answer_method": "published_clause",
+      "clause_choice": 2,
+      "context_bytes": 1139,
+      "estimated_usd": 0.000110448,
+      "history_turns": 0,
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "support_verified": true
+    },
+    "transient_attempts": []
+  }
+]

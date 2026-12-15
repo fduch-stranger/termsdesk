@@ -1,0 +1,140 @@
+{% extends 'contracts/base.html' %}{% load static %}{% block content %}<p class="eyebrow">
+<a href="/">Agreements</a> </p>
+<div class="detail-head">
+<div>
+<h1>{{ agreement.title }}</h1>
+<p class="status-line"><span class="badge">{{ agreement.state_label }}</span> <span class="muted">{{ kind_label }}</span></p>
+{% if not next_step %}<p class="muted">{{ agreement.state_explanation }}</p>{% endif %}
+</div>
+{% if reviewer %}<details class="more-actions">
+<summary>More actions</summary>
+<ul>
+<li><a href="/agreements/{{ agreement.id }}/completeness/">Final check</a></li>
+<li><a href="/agreements/{{ agreement.id }}/history/">History</a></li>
+<li><a href="/agreements/{{ agreement.id }}/replacements/">Replaced terms</a></li>
+<li><a href="/agreements/{{ agreement.id }}/selection/">Review extraction excerpts</a></li>
+</ul>
+</details>{% endif %}
+</div>
+{% if not reviewer and agreement.review_pending %}<div class="warning">This agreement is being changed. You see its last published version.</div>{% endif %}{% if agreement.source_warnings %}<div class="warning"><strong>The contract file needs attention</strong><ul>{% for warning in agreement.source_warning_labels %}<li>{{ warning }}</li>{% endfor %}</ul></div>{% endif %}{% if agreement.status == 'archived' %}<div class="warning">This agreement is archived. Its terms no longer appear in searches; the contract stays available.</div>{% endif %}
+{% if tracker %}<ol class="tracker" aria-label="Workflow stage">{% for t in tracker %}<li class="tracker-step{% if t.done %} done{% endif %}{% if t.current and not t.complete %} current{% endif %}"{% if t.current %} aria-current="step"{% endif %}><span class="tracker-mark" aria-hidden="true">{% if t.done and not t.current or t.complete %}✓{% else %}{{ t.number }}{% endif %}</span><span><strong>{{ t.label }}</strong><span class="help">{% if t.complete %}Done{% if t.current %} · review complete{% endif %}{% elif t.current %}You are here{% elif t.done %}Done{% else %}Not started{% endif %}<span class="tracker-of"> · step {{ t.number }} of {{ tracker|length }}</span></span></span></li>{% endfor %}</ol>{% endif %}
+{% if next_step %}<div class="next-step" id="next-step"><p><strong>{{ next_step.text }}</strong></p><div class="next-actions">{% if next_step.offer_ai_details and demo_ai_label %}<form method="post" action="/agreements/{{ agreement.id }}/suggest-details/" class="inline ai-propose">{% csrf_token %}<button class="secondary" title="Demo: AI reads the contract and fills in the details; nothing is saved until you click Save details">Fill in with AI</button></form>{% endif %}{% if next_step.offer_ai and demo_ai_label %}<form method="post" action="/agreements/{{ agreement.id }}/propose-terms/" class="inline ai-propose">{% csrf_token %}<button class="secondary">{{ demo_ai_label }}</button></form>{% endif %}{% if next_step.secondary_href %}<a class="button secondary" href="{{ next_step.secondary_href }}">{{ next_step.secondary_label }}</a>{% endif %}{% if next_step.href %}<a class="button" href="{{ next_step.href }}">{{ next_step.label }}</a>{% endif %}</div></div>{% endif %}
+<div class="split agreement-layout">
+<section class="terms-column">
+{% if review_first %}{% include 'contracts/_review.html' %}{% endif %}
+{% if reviewer %}<details class="panel" id="dated-terms"{% if agreement.status == 'validated' %} open{% endif %}>
+<summary>Check the terms on a date</summary>{% else %}<div class="panel" id="dated-terms">
+<p class="eyebrow">FIND THE TERMS YOU NEED</p>
+<h2>Terms on a date</h2>{% endif %}
+<p class="muted">Pick a date to see which approved terms apply on it.</p>
+<form id="dated-form" data-endpoint="/api/v1/agreements/{{ agreement.id }}/terms"{% if not reviewer or agreement.status == 'validated' %} data-autoload="true"{% endif %}>
+<label for="as-of">Date</label>
+<input id="as-of" name="as_of" type="date" value="{{ today }}" required>
+<details class="more-filters"><summary>More filters: item, store, channel</summary>
+<label for="dated-item">Item code (optional; identifier type is not resolved)</label>
+<input id="dated-item" name="item" maxlength="128">
+<div class="query-filters">
+<div>
+<label for="dated-store">Store (optional)</label>
+<input id="dated-store" name="store" maxlength="128">
+</div>
+<div>
+<label for="dated-channel">Channel (optional)</label>
+<input id="dated-channel" name="channel" maxlength="128">
+</div>
+</div>
+</details>
+<p>
+<button>Show terms</button> <a href="#dated-result" id="dated-results-link" hidden>Go to results</a>
+</p>
+</form>
+<div id="dated-result" tabindex="-1"></div>
+{% if reviewer %}</details>{% else %}</div>{% endif %}
+{% if reviewer and not review_first %}{% include 'contracts/_review.html' %}{% endif %}
+</section>
+<section class="evidence-column">
+<div class="panel" id="source-evidence" tabindex="-1">
+<p class="eyebrow">THE CONTRACT</p>
+<h2>Contract</h2>
+{% for d in documents %}<p>
+<a href="{% if d.validation_policy == 'pdf-isolated-pages-v1' %}/documents/{{ d.id }}/preview/{% else %}/api/v1/documents/{{ d.id }}/content{% endif %}" target="_blank" rel="noopener">{{ d.original_filename }}</a> <span class="muted">{{ d.page_count }} pages</span>
+</p>{% if reviewer %}<details id="record-coverage"{% if d.coverage_missing and next_step.href == '#record-coverage' %} open{% endif %}>
+<summary>Mark pages as read</summary>
+<p class="help">Tick each page once you have read it against the original, including handwritten changes. Nothing is ticked for you. This does not approve any term.</p>
+<form class="api-form" data-endpoint="/api/v1/agreements/{{ agreement.id }}/coverage/manual">{% csrf_token %}<input type="hidden" name="expected_revision" value="{{ agreement.revision }}" data-type="number">
+<input type="hidden" name="document_id" value="{{ d.id }}">
+<input type="hidden" name="document_hash" value="{{ d.sha256 }}">
+<fieldset>
+<legend>Pages read</legend>{% for segment, label, missing in d.segment_options %}<label>
+<input type="checkbox" name="reviewed_segments" value="{{ segment }}" data-type="list">{{ label }}{% if not missing %} <span class="help">· already read</span>{% endif %}</label>{% empty %}<p>The pages of this file could not be listed, so they cannot be marked as read.</p>{% endfor %}</fieldset>
+<input type="hidden" name="reason" value="Read every selected page against the source">
+<button>Mark as read</button>
+<div class="form-status" role="status">
+</div>
+</form>
+</details>{% endif %}{% empty %}<p class="muted">No contract attached.</p>{% endfor %}{% if reviewer %}<details{% if not documents %} open{% endif %}>
+<summary>Attach a contract file</summary>
+<form class="api-form" data-endpoint="/api/v1/agreements/{{ agreement.id }}/documents">{% csrf_token %}<input type="hidden" name="expected_revision" value="{{ agreement.revision }}" data-type="number">
+<label>Document<select name="document_id" required><option value="">Choose an imported file</option>{% for d in attachable %}<option value="{{ d.id }}">{{ d.name }}{% if d.unlinked %} — not linked to any agreement yet{% endif %}</option>{% endfor %}</select>
+</label>{% if not attachable %}<p class="help">Every imported document is already on this agreement. Bring in new files from <a href="/jobs/">Imports</a>.</p>{% endif %}
+<label>Relationship<select name="relationship">
+<option value="primary">Main contract</option>
+<option value="supporting">Supporting document</option>
+<option value="amendment">Amendment</option>
+</select>
+</label>
+<button>Attach</button>
+<div class="form-status" role="status">
+</div>
+</form>
+</details>{% endif %}</div>{% if reviewer %}
+<details class="panel" id="agreement-details" tabindex="-1"{% if agreement.status == 'unresolved metadata' or suggest %} open{% endif %}>
+<summary>Agreement details</summary>
+<p class="help">Check the supplier and the dates against the contract.</p>{% if suggest %}<div class="ai-suggestion" id="ai-details"><p><strong>Filled in by AI from the contract.</strong> Nothing is saved yet: check each value, then click Save details. The title is a suggestion composed by AI, not a quote.</p>{% if suggest.evidence %}<ul>{% for e in suggest.evidence %}<li>“{{ e.quote }}” <span class="help">{{ e.where }}</span></li>{% endfor %}</ul>{% else %}<p class="help">No supporting quote was found; fill in the details by hand.</p>{% endif %}</div>{% endif %}
+<form class="api-form" data-method="PATCH" data-endpoint="/api/v1/agreements/{{ agreement.id }}">{% csrf_token %}<input type="hidden" name="expected_revision" value="{{ agreement.revision }}" data-type="number">
+<label>Supplier<select name="supplier_id" data-null="true">
+<option value="">Choose a verified supplier</option>{% for s in suppliers %}<option value="{{ s.id }}"{% if suggest.supplier_id %}{% if s.id|stringformat:'s' == suggest.supplier_id %} selected{% endif %}{% elif s.id == agreement_supplier_id %} selected{% endif %}>{{ s.display_name }} · {{ s.legal_entity }} / {{ s.vendor_account }}</option>{% endfor %}</select>
+</label>
+<label>Title<input name="title" value="{% if suggest.title %}{{ suggest.title }}{% else %}{{ agreement.title }}{% endif %}" required>
+</label>
+<label>Type<select name="kind">{% for value, text in kind_options.items %}<option value="{{ value }}"{% if suggest.kind %}{% if value == suggest.kind %} selected{% endif %}{% elif value == agreement.kind %} selected{% endif %}>{{ text }}</option>{% endfor %}</select>
+</label>
+<label>Start date<input name="effective_from" type="date" value="{% if suggest.effective_from %}{{ suggest.effective_from }}{% else %}{{ agreement.effective_from|default:'' }}{% endif %}" data-null="true">
+</label>
+<label>End date (last valid day)<input name="effective_to" type="date" value="{% if suggest.last_day %}{{ suggest.last_day }}{% else %}{{ effective_last_day }}{% endif %}" data-null="true" data-last-day="true">
+</label>
+<label>
+<input type="checkbox" name="open_ended_confirmed" data-type="boolean" {% if suggest %}{% if suggest.open_ended %}checked{% endif %}{% elif agreement.open_ended_confirmed %}checked{% endif %}> The contract has no end date</label>
+<p>
+<button>Save details</button>
+</p>
+<div class="form-status" role="status">
+</div>
+</form>
+{% if agreement.kind == 'amendment' %}
+<hr>
+<h3>Confirm parent agreement</h3>
+<form class="api-form" data-endpoint="/api/v1/agreements/{{ agreement.id }}/parent">{% csrf_token %}<input type="hidden" name="expected_revision" value="{{ agreement.revision }}" data-type="number">
+<label>Parent<select name="parent_id" required>{% for p in parents %}<option value="{{ p.id }}">{{ p.title }}</option>{% endfor %}</select>
+</label>
+<label>Start date<input type="date" name="effective_from" required>
+</label>
+<button>Confirm relationship</button>
+<div class="form-status" role="status">
+</div>
+</form>{% endif %}
+<hr>
+<details class="danger-zone">
+<summary>Archive agreement</summary>
+<p>Archiving keeps the contract and its history, and hides the agreement from the current list.</p>
+<form class="api-form" data-endpoint="/api/v1/agreements/{{ agreement.id }}/archive">{% csrf_token %}<input type="hidden" name="expected_revision" value="{{ agreement.revision }}" data-type="number">
+<label>Archive reason<input name="reason" required>
+</label>
+<button>Archive agreement</button>
+<div class="form-status" role="status">
+</div>
+</form>
+</details>
+</details>{% endif %}</section>
+</div>{% endblock %}{% block scripts %}<script src="{% static 'contracts/app.js' %}" defer>
+</script>{% endblock %}

@@ -1,0 +1,16 @@
+**
+!requirements.txt
+!manage.py
+!demo/
+!demo/finance-inbox.pdf
+!config/
+!config/**
+!contract_app/
+!contract_app/**
+**/__pycache__/**
+**/*.pyc
+**/.env*
+**/*.key
+**/*.pem
+**/*.sqlite3
+**/private/**

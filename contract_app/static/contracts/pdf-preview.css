@@ -1,0 +1,15 @@
+/* Isolated source preview, in the app's TermsDesk theme; tokens mirror app.css. */
+:root{--ink:#141414;--text:#292929;--muted:#5c5b57;--line:#e7e3dc;--line-strong:#bdb7ad;--surface:#f5f3ef;--focus:#141414;
+  --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
+body{margin:0;padding:12px;background:var(--surface);color:var(--text);font:14px/1.5 var(--sans)}
+.preview-controls{position:sticky;top:0;z-index:1;background:var(--surface);padding:4px 0 8px;border-bottom:1px solid var(--line-strong)}
+.signature-warning{font-size:12px;font-weight:400;color:var(--muted);margin:4px 0 8px}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}form{display:flex;gap:6px;align-items:center}
+input{width:55px;padding:6px 8px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line-strong);border-radius:4px}
+button,a{padding:6px 12px;color:var(--ink);font:inherit}a{display:inline-block;text-underline-offset:3px}
+button{background:#fff;border:1px solid var(--ink);border-radius:4px;font-weight:500;cursor:pointer}button:hover:not(:disabled){background:var(--ink);color:#fff}
+button:disabled{cursor:default;opacity:.4}
+canvas,#derived-page{display:block;height:auto;background:#fff;margin:12px auto;box-shadow:0 1px 6px rgba(20,20,20,.12)}#derived-page[hidden]{display:none}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,pre:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}details{padding:12px;background:#fff;border:1px solid var(--line)}#pdf-status{margin:4px 0;color:var(--muted)}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--ink)}

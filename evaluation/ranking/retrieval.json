@@ -1,0 +1,404 @@
+[
+  {
+    "case": "01",
+    "rerank": false,
+    "expected": [
+      "CED-M/1"
+    ],
+    "ranked": [
+      "CED-M/1",
+      "CED-M/3",
+      "CED-M/2"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 132
+      },
+      "usage": {
+        "embedding_tokens": 10
+      },
+      "indexed_matches": 3,
+      "candidates": [
+        "e3a2e75d-45a1-5654-94fc-dc3dce944cc0",
+        "8f7d9893-e236-5f8e-8fa1-58f85b0d8a91",
+        "14dff88d-e311-5101-983b-c643d163ddd8"
+      ]
+    },
+    "elapsed_ms": 132,
+    "estimated_usd": 2e-06
+  },
+  {
+    "case": "01",
+    "rerank": true,
+    "expected": [
+      "CED-M/1"
+    ],
+    "ranked": [
+      "CED-M/1",
+      "CED-M/3",
+      "CED-M/2"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 77,
+        "reranking": 280
+      },
+      "usage": {
+        "embedding_tokens": 10
+      },
+      "indexed_matches": 3,
+      "candidates": [
+        "e3a2e75d-45a1-5654-94fc-dc3dce944cc0",
+        "8f7d9893-e236-5f8e-8fa1-58f85b0d8a91",
+        "14dff88d-e311-5101-983b-c643d163ddd8"
+      ],
+      "rerank_units": 1
+    },
+    "elapsed_ms": 358,
+    "estimated_usd": 0.001002
+  },
+  {
+    "case": "02",
+    "rerank": false,
+    "expected": [
+      "ELM-M/1"
+    ],
+    "ranked": [
+      "ELM-M/1",
+      "ELM-M/2"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 74
+      },
+      "usage": {
+        "embedding_tokens": 9
+      },
+      "indexed_matches": 2,
+      "candidates": [
+        "e97a6015-489a-5f3e-9cf5-4970bf6e82ea",
+        "e8ec689f-075c-5ee0-b28c-166fb13599f1"
+      ]
+    },
+    "elapsed_ms": 74,
+    "estimated_usd": 1.8e-06
+  },
+  {
+    "case": "02",
+    "rerank": true,
+    "expected": [
+      "ELM-M/1"
+    ],
+    "ranked": [
+      "ELM-M/1",
+      "ELM-M/2"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 115,
+        "reranking": 206
+      },
+      "usage": {
+        "embedding_tokens": 9
+      },
+      "indexed_matches": 2,
+      "candidates": [
+        "e97a6015-489a-5f3e-9cf5-4970bf6e82ea",
+        "e8ec689f-075c-5ee0-b28c-166fb13599f1"
+      ],
+      "rerank_units": 1
+    },
+    "elapsed_ms": 321,
+    "estimated_usd": 0.0010018
+  },
+  {
+    "case": "03",
+    "rerank": false,
+    "expected": [
+      "CED-M/2"
+    ],
+    "ranked": [
+      "CED-M/2",
+      "CED-M/3",
+      "CED-M/1"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 114
+      },
+      "usage": {
+        "embedding_tokens": 16
+      },
+      "indexed_matches": 3,
+      "candidates": [
+        "14dff88d-e311-5101-983b-c643d163ddd8",
+        "8f7d9893-e236-5f8e-8fa1-58f85b0d8a91",
+        "e3a2e75d-45a1-5654-94fc-dc3dce944cc0"
+      ]
+    },
+    "elapsed_ms": 114,
+    "estimated_usd": 3.2e-06
+  },
+  {
+    "case": "03",
+    "rerank": true,
+    "expected": [
+      "CED-M/2"
+    ],
+    "ranked": [
+      "CED-M/2",
+      "CED-M/1",
+      "CED-M/3"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 74,
+        "reranking": 210
+      },
+      "usage": {
+        "embedding_tokens": 16
+      },
+      "indexed_matches": 3,
+      "candidates": [
+        "14dff88d-e311-5101-983b-c643d163ddd8",
+        "8f7d9893-e236-5f8e-8fa1-58f85b0d8a91",
+        "e3a2e75d-45a1-5654-94fc-dc3dce944cc0"
+      ],
+      "rerank_units": 1
+    },
+    "elapsed_ms": 284,
+    "estimated_usd": 0.0010032
+  },
+  {
+    "case": "04",
+    "rerank": false,
+    "expected": [
+      "CED-M/2"
+    ],
+    "ranked": [
+      "CED-M/2",
+      "CED-M/3",
+      "CED-M/1"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 108
+      },
+      "usage": {
+        "embedding_tokens": 14
+      },
+      "indexed_matches": 3,
+      "candidates": [
+        "14dff88d-e311-5101-983b-c643d163ddd8",
+        "8f7d9893-e236-5f8e-8fa1-58f85b0d8a91",
+        "e3a2e75d-45a1-5654-94fc-dc3dce944cc0"
+      ]
+    },
+    "elapsed_ms": 108,
+    "estimated_usd": 2.8e-06
+  },
+  {
+    "case": "04",
+    "rerank": true,
+    "expected": [
+      "CED-M/2"
+    ],
+    "ranked": [
+      "CED-M/2",
+      "CED-M/1",
+      "CED-M/3"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 95,
+        "reranking": 217
+      },
+      "usage": {
+        "embedding_tokens": 14
+      },
+      "indexed_matches": 3,
+      "candidates": [
+        "14dff88d-e311-5101-983b-c643d163ddd8",
+        "8f7d9893-e236-5f8e-8fa1-58f85b0d8a91",
+        "e3a2e75d-45a1-5654-94fc-dc3dce944cc0"
+      ],
+      "rerank_units": 1
+    },
+    "elapsed_ms": 312,
+    "estimated_usd": 0.0010028
+  },
+  {
+    "case": "05",
+    "rerank": false,
+    "expected": [
+      "CED-M/2"
+    ],
+    "ranked": [
+      "CED-M/2",
+      "CED-M/3",
+      "CED-M/1"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 108
+      },
+      "usage": {
+        "embedding_tokens": 19
+      },
+      "indexed_matches": 3,
+      "candidates": [
+        "14dff88d-e311-5101-983b-c643d163ddd8",
+        "8f7d9893-e236-5f8e-8fa1-58f85b0d8a91",
+        "e3a2e75d-45a1-5654-94fc-dc3dce944cc0"
+      ]
+    },
+    "elapsed_ms": 108,
+    "estimated_usd": 3.8e-06
+  },
+  {
+    "case": "05",
+    "rerank": true,
+    "expected": [
+      "CED-M/2"
+    ],
+    "ranked": [
+      "CED-M/2",
+      "CED-M/1",
+      "CED-M/3"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 93,
+        "reranking": 214
+      },
+      "usage": {
+        "embedding_tokens": 19
+      },
+      "indexed_matches": 3,
+      "candidates": [
+        "14dff88d-e311-5101-983b-c643d163ddd8",
+        "8f7d9893-e236-5f8e-8fa1-58f85b0d8a91",
+        "e3a2e75d-45a1-5654-94fc-dc3dce944cc0"
+      ],
+      "rerank_units": 1
+    },
+    "elapsed_ms": 308,
+    "estimated_usd": 0.0010038
+  },
+  {
+    "case": "06",
+    "rerank": false,
+    "expected": [
+      "CED-M/3"
+    ],
+    "ranked": [
+      "CED-M/3",
+      "CED-M/1",
+      "CED-M/2"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 86
+      },
+      "usage": {
+        "embedding_tokens": 12
+      },
+      "indexed_matches": 3,
+      "candidates": [
+        "8f7d9893-e236-5f8e-8fa1-58f85b0d8a91",
+        "e3a2e75d-45a1-5654-94fc-dc3dce944cc0",
+        "14dff88d-e311-5101-983b-c643d163ddd8"
+      ]
+    },
+    "elapsed_ms": 86,
+    "estimated_usd": 2.4e-06
+  },
+  {
+    "case": "06",
+    "rerank": true,
+    "expected": [
+      "CED-M/3"
+    ],
+    "ranked": [
+      "CED-M/3",
+      "CED-M/1",
+      "CED-M/2"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 93,
+        "reranking": 305
+      },
+      "usage": {
+        "embedding_tokens": 12
+      },
+      "indexed_matches": 3,
+      "candidates": [
+        "8f7d9893-e236-5f8e-8fa1-58f85b0d8a91",
+        "e3a2e75d-45a1-5654-94fc-dc3dce944cc0",
+        "14dff88d-e311-5101-983b-c643d163ddd8"
+      ],
+      "rerank_units": 1
+    },
+    "elapsed_ms": 398,
+    "estimated_usd": 0.0010024
+  },
+  {
+    "case": "10",
+    "rerank": false,
+    "expected": [
+      "CED-M/1"
+    ],
+    "ranked": [
+      "CED-M/3",
+      "CED-M/1",
+      "CED-M/2"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 99
+      },
+      "usage": {
+        "embedding_tokens": 14
+      },
+      "indexed_matches": 3,
+      "candidates": [
+        "8f7d9893-e236-5f8e-8fa1-58f85b0d8a91",
+        "e3a2e75d-45a1-5654-94fc-dc3dce944cc0",
+        "14dff88d-e311-5101-983b-c643d163ddd8"
+      ]
+    },
+    "elapsed_ms": 99,
+    "estimated_usd": 2.8e-06
+  },
+  {
+    "case": "10",
+    "rerank": true,
+    "expected": [
+      "CED-M/1"
+    ],
+    "ranked": [
+      "CED-M/1",
+      "CED-M/3",
+      "CED-M/2"
+    ],
+    "trace": {
+      "stages_ms": {
+        "vector_search": 127,
+        "reranking": 218
+      },
+      "usage": {
+        "embedding_tokens": 14
+      },
+      "indexed_matches": 3,
+      "candidates": [
+        "8f7d9893-e236-5f8e-8fa1-58f85b0d8a91",
+        "e3a2e75d-45a1-5654-94fc-dc3dce944cc0",
+        "14dff88d-e311-5101-983b-c643d163ddd8"
+      ],
+      "rerank_units": 1
+    },
+    "elapsed_ms": 346,
+    "estimated_usd": 0.0010028
+  }
+]
