@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="792" viewBox="0 0 570 792" role="img" aria-labelledby="title description">
+  <title id="title">From a warehouse question to the supplier’s own words</title>
+  <desc id="description">Can we send unopened stock back? TermsDesk finds the merchandise returns clause on page one of the sample agreement. Written authorization is required.</desc>
+  <defs>
+    <linearGradient id="desk" x1="0" y1="0" x2="1" y2=".45">
+      <stop stop-color="#092b32"/><stop offset="1" stop-color="#144849"/>
+    </linearGradient>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.1" fill="#abe0d6" opacity=".21"/></pattern>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#f8f6ed"/></linearGradient>
+    <clipPath id="crop"><rect width="570" height="792" rx="19"/></clipPath>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif}
+      .serif{font-family:Georgia,'Times New Roman',serif}
+      .label{font-size:15px;font-weight:bold;letter-spacing:2.4px;fill:#9ee3d2}
+      .answer{font-size:29px;font-weight:600;fill:white}
+      .heading{font-weight:bold;font-size:17px;fill:#1b4545}
+      @media (prefers-reduced-motion:no-preference) {
+        #marker{transform-origin:649px 302px;animation:mark 4.5s cubic-bezier(.22,.75,.22,1) both}
+        #path{stroke-dasharray:1;animation:trace 4.5s ease-in-out both}
+        @keyframes mark{0%,14%{transform:scaleX(.04)}38%,100%{transform:scaleX(1)}}
+        @keyframes trace{0%,33%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}
+      }
+    </style>
+  </defs>
+  <g clip-path="url(#crop)">
+    <rect width="570" height="792" fill="url(#desk)"/>
+    <path d="M0 400H570V792H0Z" fill="url(#grid)"/>
+    <g transform="translate(-13 -14)"><path d="M54 61a10 10 0 0 1 10-10h11a10 10 0 0 1 10 10v2a10 10 0 0 1-10 10h-9l-8 6 1-8a10 10 0 0 1-5-8z" stroke="#9ee3d2" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+    <g fill="#9ee3d2"><circle cx="63" cy="62" r="1.5"/><circle cx="70" cy="62" r="1.5"/><circle cx="77" cy="62" r="1.5"/></g>
+    <text class="label" x="101" y="69">FINANCE ASKS</text>
+    <text class="serif" x="51" y="144" font-size="49" fill="#fffdf2">Can we send</text>
+    <text class="serif" x="51" y="205" font-size="49" fill="#fffdf2">unopened stock back?</text>
+    <path d="M55 242H510" stroke="#a9e3d8" stroke-opacity=".27"/>
+    </g><g transform="translate(-582 367)"><rect x="637" y="51" width="460" height="340" rx="9" transform="rotate(5 867 232)" fill="#05242c" opacity=".37"/>
+    <rect x="633" y="46" width="460" height="340" rx="9" transform="rotate(5 863 227)" fill="#7aa6a1"/>
+    <rect x="636" y="49" width="460" height="340" rx="9" transform="rotate(-4 866 230)" fill="#c6d9cd"/>
+    <rect x="625" y="44" width="468" height="344" rx="8" fill="#092b32" opacity=".2"/>
+    <rect x="625" y="40" width="468" height="344" rx="8" fill="url(#paper)"/>
+    <rect x="655" y="65" width="36" height="36" fill="#164644"/>
+    <text x="673" y="89" text-anchor="middle" class="serif" fill="white" font-size="17" font-weight="bold">CL</text>
+    <text x="703" y="89" class="serif" font-size="21" font-weight="bold" fill="#163b3a">Carl Lund Textiles ApS</text>
+    <text x="1063" y="88" text-anchor="end" fill="#567470" font-size="13" font-weight="bold" letter-spacing="1">CED-M</text>
+    <path d="M655 119H1063" stroke="#789490"/>
+    <text x="655" y="160" class="serif" font-size="29" fill="#173c39">Wholesale supply agreement</text>
+    <text x="655" y="192" font-size="15" fill="#4b6863">Effective from 1 January 2027</text>
+    <g stroke="#d4dbd3" stroke-linecap="round" stroke-width="5">
+      <path d="M658 216H1052M658 229H954"/>
+    </g>
+    <text x="655" y="270" class="heading">CED-M/3   ·   Merchandise returns</text>
+    <g id="marker" fill="#ffe38b">
+      <path d="M649 285L993 283L991 310L650 311Z"/>
+      <path d="M649 313L864 312L861 337L648 338Z"/>
+    </g>
+    <g fill="#203634" font-size="21"><text x="655" y="305">Returns of unopened stock require</text><text x="655" y="332">written authorization.</text></g>
+    <path d="M655 360H1063" stroke="#c9d5cd"/>
+
+
+    </g><path id="path" pathLength="1" d="M43 688H22V393H345V372" fill="none" stroke="#9ee3d2" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="43" cy="688" r="6" fill="#ffda68" stroke="#144849" stroke-width="2"/>
+    <g id="reply" transform="translate(-13 -14)">
+      <circle cx="68" cy="280" r="13" fill="#9ee3d2"/>
+      <path d="M62 280l4 4 8-9" stroke="#0c3535" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text class="label" x="94" y="286">TERMSDESK</text>
+      <text x="53" y="337" class="answer">Yes, with written authorization.</text>
+      <path d="M56 374h13l6 6v16H56zM69 375v6h6M61 386h9M61 391h6" stroke="#a8eadc" stroke-width="1.7" fill="none" stroke-linejoin="round"/>
+      <text x="87" y="392" font-size="19" fill="#b9f1e4">Merchandise returns  ·  Page 1</text>
+      <circle cx="358" cy="386" r="4" fill="#9ee3d2"/>
+    </g>
+  </g>
+</svg>

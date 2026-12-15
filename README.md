@@ -1,56 +1,49 @@
 # TermsDesk
 
-**An AI agent for supplier agreements and invoice review.**
+**An AI agent for supplier agreements and invoice review.** Ask a question in plain English and see the evidence behind the answer.
 
-A supplier agreement can change after signing. The warehouse may receive less than the supplier bills for. To decide what to pay, Finance has to reconcile the contract, its amendments and the delivery records.
+<a href="demo/supplier-agreement-assistant.mp4">
+  <picture>
+    <source media="(max-width: 550px)" srcset="demo/termsdesk-mobile.svg">
+    <img src="demo/termsdesk.svg" width="100%" alt="Can we send unopened stock back? TermsDesk finds the returns clause on page 1 of the supplier agreement. It requires written authorization. Watch the short demo.">
+  </picture>
+</a>
 
-With TermsDesk, Finance can ask a question in plain English. The agent chooses which records to check, explains what they establish and links to the original pages so the reader can verify the answer.
+**[Watch the 70-second demo](demo/supplier-agreement-assistant.mp4)** · [Full walkthrough](demo/termsdesk-walkthrough.mp4) · [Try the sample documents](demo/finance-desk.md#try-the-exercise) · [Run locally](#run-locally)
 
-[Watch the introduction](demo/supplier-agreement-assistant.mp4) · [Full walkthrough](demo/termsdesk-walkthrough.mp4) · [Try it with sample documents](demo/finance-desk.md#try-the-exercise) · [Run locally](#run-locally)
+## How the agent works
 
-## How the agent helps
+A warehouse colleague says “send stock back.” The [agreement](samples/CED-M.pdf) calls it “merchandise returns.” TermsDesk finds the clause by meaning, checks that it supports the answer and links back to the page.
 
-**Find the right terms.** AI reads agreements and scanned pages, then drafts terms for a reviewer to check and publish. The agent can look up the rule in force on a given date or find a clause even when the reader uses different wording.
-
-**Resolve ambiguity.** When a missing fact changes the answer, the agent asks a follow-up and connects the reply to the original question. If the published wording still doesn’t support a conclusion, it flags the question for review.
-
-**Check an invoice.** The agent brings together the invoice, purchase order and goods receipt. Python checks quantities, prices and tax, then applies the payment terms in force on the invoice date. Finance gets an amount and due date with citations or a discrepancy to investigate.
-
-**People approve the terms and decide whether to pay.** TermsDesk never sends payments.
-
-## Inside the project
-
-The [Finance workflow](contract_app/finance/graph.py) uses LangGraph to route questions and Amazon Bedrock to interpret them. Django controls access to the records.
-
-<details>
-<summary><strong>Trace the three paths through the code</strong></summary>
+Other questions need different tools. A payment deadline depends on which amendment was in force. An invoice needs a check against the purchase order and the goods receipt. **The agent chooses the tool. Python checks the numbers. Finance decides whether to pay.**
 
 ```mermaid
 flowchart TD
-    Q[Finance question] --> T{Select a tool}
+    Q[Question + supplier + date] --> T{Select a tool}
     T --> L[Look up a dated term]
-    T --> C[Search published clauses]
+    T --> S[Search contract clauses]
     T --> M[Match an invoice]
-    L --> E[Apply rules and check evidence]
-    C --> E
-    M --> P[Compare invoice, order and receipt]
-    E --> A[Answer with sources, clarify or request review]
-    P --> I[Show amount and due date or request review]
+    L --> V[Check the answer against the evidence]
+    S --> V
+    M --> P[Compare order, receipt and invoice]
+    V --> R[Answer with sources, ask a follow-up or flag for review]
+    P --> I[Report amount and due date or flag a discrepancy]
 ```
 
-- **Dated lookup** uses the [fact reader](contract_app/finance/order_facts.py) for conditional rules such as rebates, freight and returns.
-- **Clause search** [ranks eligible passages](contract_app/finance/retrieval.py) by meaning. The [verifier](contract_app/finance/verification.py) checks whether the cited text supports the answer.
-- **Invoice matching** uses [fields extracted on upload](contract_app/finance/purchase_reader.py). [Python checks the records](contract_app/finance/three_way.py) and applies the payment term in force on the invoice date.
+## Explore the code
 
-PostgreSQL stores approved terms, effective dates, evidence references and cached vectors. The Bedrock client uses Nova for document reading and question handling, Titan for embeddings and Amazon Rerank for optional passage ranking.
+Start with [`build_graph()`](contract_app/finance/graph.py). LangGraph defines the routes, Amazon Bedrock interprets the question, and Django limits the records each reader can access.
 
-[Contract extraction](contract_app/ai_extraction.py) · [Bedrock client](contract_app/ai/bedrock.py) · [Architecture diagram](deployment/architecture.png)
+| If you want to… | Start here |
+|---|---|
+| Change how the agent picks a tool | [Tool definitions and prompts](contract_app/finance/prompts.py) → [Routing and state](contract_app/finance/graph.py) |
+| Trace a citation from a scanned agreement | [Extract draft terms](contract_app/ai_extraction.py) → [Search approved clauses](contract_app/finance/retrieval.py) → [Verify support](contract_app/finance/verification.py) |
+| Handle a missing order detail | [Extract facts](contract_app/finance/order_facts.py) → [Apply the rebate rule](contract_app/finance/rebate_rule.py) |
+| Investigate an invoice discrepancy | [Read purchase documents](contract_app/finance/purchase_reader.py) → [Match the records](contract_app/finance/three_way.py) → [Test the decision](tests/test_three_way.py) |
 
-</details>
+The demos replay saved responses using fictional records. Reviewers approve extracted terms before publication. Invoice tests cover single-page English documents with one product line in DKK. TermsDesk never sends payments.
 
-The videos use fictional records and saved model responses. Invoice tests cover single-page English documents with one product line in DKK. Other layouts may need review.
-
-[Evaluation and limitations](evaluation/RESULTS.md) · [AWS deployment](deployment/README.md) · [Hosted checks](deployment/VERIFIED.md) · [Course requirements](PROJECT-SCOPE.md)
+[Architecture](deployment/architecture.png) · [Evaluation and limitations](evaluation/RESULTS.md) · [AWS deployment](deployment/README.md) · [Hosted checks](deployment/VERIFIED.md) · [Course requirements](PROJECT-SCOPE.md)
 
 ## Run locally
 
@@ -72,6 +65,12 @@ Setup starts PostgreSQL on `127.0.0.1:55459` and creates local settings in the i
 ```sh
 .venv/bin/python manage.py migrate
 .venv/bin/python -m pytest
+```
+
+To trace a single decision without AWS, run the [unsupported penalty test](tests/test_finance.py). It checks that the agent flags a claim for review when the cited clause fails to support it.
+
+```sh
+.venv/bin/python -m pytest -q tests/test_finance.py::test_existing_citation_cannot_justify_an_unsupported_penalty
 ```
 
 </details>
