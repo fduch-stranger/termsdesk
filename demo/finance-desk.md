@@ -15,7 +15,7 @@ The full video uses course recordings, saved Bedrock responses displayed in the 
 | 2:07 | Compare each proposed rebate tier with the original scan before approval. |
 | 2:42 | Look up the payment term in force on 30 June. |
 | 3:13 | Ask a follow-up on 1 July and check the amendment that changes the deadline. |
-| 3:43 | Distinguish an email confirmation from an order placed through EDI. |
+| 3:43 | [Distinguish an email confirmation from an order placed through EDI](#why-a-follow-up-matters-for-a-rebate). |
 | 4:17 | Compare missing evidence with a stated fee and a waiver in [separate tests](../evaluation/results-late-fee/penalty.json). |
 | 4:55 | Match August invoice CL-0812 to the order and receipt. The amendment makes DKK 2,700 due on 11 September 2027. |
 | 5:29 | Hold September invoice CL-0903 for review. Ten units were billed and nine accepted. |
@@ -65,6 +65,20 @@ Read the two messages on page 3. Ask the audience to answer each colleague in on
 
 - **Warehouse** wants to send six unopened throws back tomorrow. Ask about returns. The practical reply is “Get written authorization from Carl Lund Textiles ApS before shipping them.” The July amendment changed payment terms, and the original returns clause still applies. [Master agreement, clause 3](../samples/CED-M.pdf)
 - **Accounts payable** wants a number to put in the forecast if the July payment is late. Ask about the penalty. The available clauses give a deadline and do not establish a fee. Send the question for review and leave the amount unknown. Entering zero would imply an agreement the reader cannot substantiate. [Master agreement](../samples/CED-M.pdf) · [July amendment](../samples/CED-A.docx) To try a different agreement in isolation, the [interest amendment](../samples/penalty-controls/CED-A-stated.docx) charges 1% monthly and the [waiver amendment](../samples/penalty-controls/CED-A-waived.docx) explicitly waives the fee. Each replaces the original July amendment in its own test.
+
+## Why a follow-up matters for a rebate
+
+One supplier offers a rebate on orders placed through electronic data interchange (EDI). The supplier confirmed the order by email. That still leaves one question open.
+
+> **Finance** — The supplier confirmed by email. What rebate do we earn?
+>
+> **TermsDesk** — How was the order placed — through EDI or by email?
+>
+> **Finance** — EDI
+>
+> **TermsDesk** — The EDI order earns a 2% rebate.
+
+In this [shortened exchange](../evaluation/hosted-agent-demo.json), the agent connects “EDI” to the earlier question. Python applies the [rebate rule](../contract_app/finance/rebate_rule.py) from the [published agreement](../samples/CED-M.pdf).
 
 ## Use the live app
 

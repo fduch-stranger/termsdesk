@@ -1,34 +1,22 @@
 # TermsDesk
 
-**TermsDesk helps Finance teams ask questions about supplier agreements and check invoices against what was ordered and received.**
+**An AI agent for supplier agreements and invoice review.**
 
-The answer to “Can we pay this invoice?” may depend on a contract amendment, a purchase order and a warehouse receipt. The TermsDesk AI agent finds the relevant records, explains how they affect the decision and links to the original evidence.
+A supplier agreement can change after signing. The warehouse may receive less than the supplier bills for. To decide what to pay, Finance has to reconcile the contract, its amendments and the delivery records.
 
-[Watch the short introduction](demo/supplier-agreement-assistant.mp4) · [Full walkthrough](demo/termsdesk-walkthrough.mp4) · [Chapters and captions](demo/finance-desk.md) · [Run locally](#run-locally)
+With TermsDesk, Finance can ask a question in plain English. The agent chooses which records to check, explains what they establish and links to the original pages so the reader can verify the answer.
 
-## What the agent does
+[Watch the introduction](demo/supplier-agreement-assistant.mp4) · [Full walkthrough](demo/termsdesk-walkthrough.mp4) · [Try it with sample documents](demo/finance-desk.md#try-the-exercise) · [Run locally](#run-locally)
 
-- **Chooses where to look.** Give it a supplier, a date and a question. It can look up the term in force, search contract clauses by meaning or match an invoice to an order and receipt.
-- **Asks for missing facts.** It uses the conversation to interpret a short reply and apply the right condition.
-- **Flags uncertainty.** If the contract doesn’t support an answer, the agent asks for review. If the invoice and receipt disagree, it shows the discrepancy and links both records.
+## How the agent helps
 
-## Why a follow-up matters
+**Find the right terms.** AI reads agreements and scanned pages, then drafts terms for a reviewer to check and publish. The agent can look up the rule in force on a given date or find a clause even when the reader uses different wording.
 
-One supplier offers a rebate on orders placed through electronic data interchange (EDI). An email confirming the order tells Finance nothing about how it was placed.
+**Resolve ambiguity.** When a missing fact changes the answer, the agent asks a follow-up and connects the reply to the original question. If the published wording still doesn’t support a conclusion, it flags the question for review.
 
-> **Finance** — The supplier confirmed by email. What rebate do we earn?
->
-> **TermsDesk** — How was the order placed — through EDI or by email?
->
-> **Finance** — EDI
->
-> **TermsDesk** — The EDI order earns a 2% rebate.
+**Check an invoice.** The agent brings together the invoice, purchase order and goods receipt. Python checks quantities, prices and tax, then applies the payment terms in force on the invoice date. Finance gets an amount and due date with citations or a discrepancy to investigate.
 
-In this [shortened exchange](evaluation/hosted-agent-demo.json), the agent connects “EDI” to the earlier question. Python applies the [rebate rule](contract_app/finance/rebate_rule.py) from the [published agreement](samples/CED-M.pdf).
-
-## Who makes the decision?
-
-AI drafts contract terms from uploaded documents. A reviewer checks each draft against the original page before publishing it. For invoices, Python checks quantities, prices and tax. **Finance decides whether to pay.** TermsDesk never sends payments.
+**People approve the terms and decide whether to pay.** TermsDesk never sends payments.
 
 ## Inside the project
 
@@ -66,12 +54,12 @@ The videos use fictional records and saved model responses. Invoice tests cover 
 
 ## Run locally
 
-The [guided exercise](demo/finance-desk.md#try-the-exercise) works with the sample documents alone. Local tests need PostgreSQL. Live questions and document processing use billable Amazon Bedrock calls.
+Local tests run without AWS. Live questions and document processing use billable Amazon Bedrock calls.
 
 <details>
 <summary><strong>Set up the database and run the tests</strong></summary>
 
-Use Python 3.13, Docker and Poppler (`pdftoppm` for scanned PDFs). You can run the local tests without AWS.
+Use Python 3.13, Docker and Poppler (`pdftoppm` for scanned PDFs).
 
 ```sh
 python3.13 -m venv .venv
