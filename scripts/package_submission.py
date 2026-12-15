@@ -10,7 +10,7 @@ OUT = ROOT / "submission"
 # Git resolves these paths at HEAD. An unrelated tracked file at the project root
 # or a new evaluation experiment does not become part of a hand-in automatically.
 CONTENTS = (
-    "README.md", "LICENSE", "PROJECT-SCOPE.md", ".gitattributes", "scripts/package_submission.py",
+    "README.md", "GRAPHRAG.md", "LICENSE", "PROJECT-SCOPE.md", ".gitattributes", "scripts/package_submission.py",
     "requirements.txt", "manage.py", "pytest.ini", ".gitignore", ".dockerignore", "Dockerfile",
     "config", "contract_app", "tests", "samples", "demo", "deployment",
     "supplier-terms-test-pack.json", "scripts/dev_setup.py", "scripts/finance_demo.py",

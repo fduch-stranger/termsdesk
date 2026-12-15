@@ -43,7 +43,7 @@ Start with [`build_graph()`](contract_app/finance/graph.py). LangGraph defines t
 
 The walkthrough uses fictional records and replays saved responses. Reviewers approve extracted terms before publication. Invoice tests cover single-page English documents with one product line in DKK. TermsDesk never sends payments.
 
-[Architecture](#architecture) · [Evaluation and limitations](evaluation/RESULTS.md) · [AWS deployment](deployment/README.md) · [Hosted checks](deployment/VERIFIED.md) · [Course requirements](PROJECT-SCOPE.md)
+[Architecture](#architecture) · [GraphRAG roadmap](GRAPHRAG.md) · [Evaluation and limitations](evaluation/RESULTS.md) · [AWS deployment](deployment/README.md) · [Hosted checks](deployment/VERIFIED.md) · [Course requirements](PROJECT-SCOPE.md)
 
 ## Run locally
 
@@ -134,6 +134,12 @@ For fresh, billable Bedrock runs, complete local setup and authenticate the AWS 
 **Follow one amendment through the system.** The [July amendment](samples/CED-A.docx) changes payment terms from 45 days to 30. [Clause search](contract_app/finance/retrieval.py) filters published passages by workspace, supplier and date before ranking them. [Invoice matching](contract_app/finance/three_way.py) uses the invoice date, even if Finance asks weeks later. That’s why the 1 July invoice falls due **before** the 30 June invoice. [Compare the two invoices](demo/finance-desk.md#which-invoice-gets-paid-first).
 
 [Database models](contract_app/models.py) · [Bedrock calls](contract_app/ai/bedrock.py) · [AWS deployment diagram](deployment/architecture.png)
+
+## GraphRAG roadmap
+
+**Which invoices did the July amendment affect?** Today, Finance can start with one invoice and check which term applied. The proposed graph search would let Finance start with the amendment, follow the links to invoices and show the evidence for each decision.
+
+The [GraphRAG design guide](GRAPHRAG.md) walks through that example, then explores how reviewers could confirm new relationships and how Finance could spot shared risks across suppliers. It includes five diagrams and [tests for the proposed changes](GRAPHRAG.md#how-to-evaluate-the-proposal).
 
 ## Background and license
 
